@@ -1,0 +1,119 @@
+/* =====================================================================
+   TAB 5: EXTRA ANALYSES (separate file; does not change the styles of other tabs)
+   Every class starts with the "xa-" prefix.
+   ===================================================================== */
+
+#extraView .chart-card { margin-bottom: 18px; }
+
+.xa-intro { display: flex; flex-direction: column; gap: 10px; }
+.xa-intro h2 { font-size: 17px; font-weight: 800; color: var(--text); letter-spacing: -0.2px; }
+.xa-intro p { font-size: 12.6px; color: var(--text-soft); line-height: 1.55; max-width: 980px; }
+.xa-jump { display: flex; flex-wrap: wrap; gap: 6px; }
+.xa-jump a {
+  font-size: 11.8px; font-weight: 700; color: var(--primary); text-decoration: none;
+  background: var(--primary-soft); border: 1px solid var(--primary-border);
+  padding: 4px 10px; border-radius: 999px; transition: all .16s var(--ease);
+}
+.xa-jump a:hover { background: var(--primary); color: var(--primary-fg); }
+
+.xa-grid-2 { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; align-items: start; }
+.xa-grid-2-even { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+.xa-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; align-items: start; }
+@media (max-width: 1100px) {
+  .xa-grid-2, .xa-grid-2-even, .xa-grid-3 { grid-template-columns: 1fr; }
+}
+
+.xa-map { width: 100%; height: 430px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg-elev); }
+.xa-map-title { font-size: 12.4px; font-weight: 800; color: var(--text); margin: 0 0 7px; }
+.xa-map .leaflet-tooltip { font-size: 12px; }
+
+.xa-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 12px; }
+@media (max-width: 600px) { .xa-kpis { grid-template-columns: 1fr; } }
+.xa-kpi {
+  border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; background: var(--bg-elev);
+}
+.xa-kpi .lbl { font-size: 10px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.3px; }
+.xa-kpi .val { font-size: 16px; font-weight: 800; color: var(--text); margin-top: 3px; }
+.xa-kpi .val.amber { color: var(--amber-text); }
+.xa-kpi .val.water { color: var(--water-text); }
+.xa-kpi .val.primary { color: var(--primary); }
+.xa-kpi .sub { font-size: 10.8px; color: var(--muted); margin-top: 2px; line-height: 1.4; }
+
+.xa-formula {
+  font-size: 12px; color: var(--text-soft); background: var(--bg-pill);
+  border: 1px dashed var(--border); border-radius: 10px; padding: 8px 11px; margin: 10px 0 0; line-height: 1.55;
+}
+.xa-formula b { color: var(--text); }
+
+.xa-canvas { position: relative; width: 100%; height: 300px; }
+.xa-canvas-tall { position: relative; width: 100%; height: 760px; }
+.xa-canvas-mid { position: relative; width: 100%; height: 240px; }
+
+.xa-sub-title { font-size: 12.4px; font-weight: 800; color: var(--text); margin: 14px 0 7px; }
+.xa-note { font-size: 11.6px; color: var(--muted); margin-top: 7px; line-height: 1.5; }
+
+#extraView .table-scroll { max-height: 420px; }
+#extraView td.num, #extraView th.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+.xa-headline {
+  border-radius: 12px; padding: 11px 13px; border: 1px solid var(--border); background: var(--bg-elev);
+  font-size: 12.6px; color: var(--text-soft); line-height: 1.5;
+}
+.xa-headline .big { display: block; font-size: 15.5px; font-weight: 800; color: var(--text); margin: 2px 0; }
+.xa-headline.fault { border-color: rgba(225, 29, 72, 0.30); background: var(--rose-soft); }
+.xa-headline.fault .big { color: var(--rose); }
+
+.xa-tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 10.8px; font-weight: 700; white-space: nowrap; }
+.xa-tag.plan { background: var(--violet-soft); color: var(--violet-text); }
+.xa-tag.fault { background: var(--rose-soft); color: var(--rose); }
+.xa-tag.unknown { background: var(--bg-pill); color: var(--muted); border: 1px solid var(--border); }
+.xa-tag.suspect { background: var(--amber-soft); color: var(--amber-text); }
+.xa-tag.eu { background: var(--amber-soft); color: var(--amber-text); }
+.xa-tag.as { background: var(--water-soft); color: var(--water-text); }
+
+.xa-result {
+  border-radius: 12px; padding: 11px 13px; border: 1px solid var(--primary-border); background: var(--primary-soft);
+  font-size: 12.5px; color: var(--text-soft); line-height: 1.55; margin-top: 10px;
+}
+.xa-result b { color: var(--text); }
+
+.xa-cell-hi { color: var(--rose) !important; font-weight: 800; }
+.xa-cell-lo { color: var(--water-text) !important; font-weight: 800; }
+
+.xa-prio-col { border: 1px solid var(--border); border-radius: 14px; padding: 13px 14px; background: var(--bg-elev); }
+.xa-prio-col h4 { font-size: 13.2px; font-weight: 800; color: var(--text); margin-bottom: 2px; }
+.xa-prio-col .who { font-size: 11.2px; color: var(--muted); margin-bottom: 10px; }
+.xa-prio-item { display: grid; grid-template-columns: 24px 1fr auto; gap: 8px; align-items: center; padding: 7px 0; border-top: 1px solid var(--border-soft); }
+.xa-prio-item:first-of-type { border-top: none; }
+.xa-prio-rank {
+  width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  font-size: 11.5px; font-weight: 800; background: var(--primary); color: var(--primary-fg);
+}
+.xa-prio-name { font-size: 13px; font-weight: 800; color: var(--text); }
+.xa-prio-meta { font-size: 11px; color: var(--muted); margin-top: 1px; }
+.xa-prio-score { font-size: 13px; font-weight: 800; color: var(--primary); text-align: right; }
+.xa-prio-bar { height: 4px; border-radius: 4px; background: var(--border-soft); margin-top: 4px; overflow: hidden; }
+.xa-prio-bar span { display: block; height: 100%; background: var(--primary); border-radius: 4px; }
+.xa-prio-col details { margin-top: 10px; }
+.xa-prio-col summary { cursor: pointer; font-size: 11.8px; font-weight: 700; color: var(--primary); }
+.xa-prio-col details .table-scroll { margin-top: 8px; max-height: 300px; }
+
+.xa-notes ul { padding-left: 18px; display: flex; flex-direction: column; gap: 7px; }
+.xa-notes li { font-size: 12.5px; color: var(--text-soft); line-height: 1.55; }
+.xa-notes li b { color: var(--text); }
+
+.xa-loading { font-size: 12.5px; color: var(--muted); padding: 14px 2px; }
+
+#extraView .xa-legend { padding: 7px 9px; font-size: 11px; line-height: 1.35; max-width: 190px; }
+#extraView .xa-legend h4 { font-size: 11px; margin-bottom: 4px; }
+#extraView .xa-legend .legend-item { gap: 6px; font-size: 10.8px; }
+
+/* Our own segment buttons (a separate class so app.js's .layer-btn listeners do not catch them) */
+.xa-seg-btn {
+  padding: 6px 12px; border-radius: 8px; border: 1px solid transparent;
+  background: transparent; color: var(--muted); font-size: 12px; font-weight: 600;
+  cursor: pointer; transition: all .18s var(--ease);
+}
+.xa-seg-btn:hover { color: var(--text); background: rgba(128, 128, 128, 0.08); }
+.xa-seg-btn.xa-el.active { background: var(--amber); color: var(--amber-fg); font-weight: 700; }
+.xa-seg-btn.xa-su.active { background: var(--water); color: var(--water-fg); font-weight: 700; }

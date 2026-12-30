@@ -1,0 +1,2338 @@
+{
+ "meta": {
+  "source": "VBA111E analysis notebook, Section 10",
+  "built": "2026-12-28 16:18",
+  "max_hours_rule": 48,
+  "el_months": 6,
+  "su_months": 20.88,
+  "el_records_used": 62817,
+  "el_records_total": 62822,
+  "su_records_used": 11901,
+  "su_records_total": 11913
+ },
+ "districts": [
+  {
+   "district": "Kadıköy",
+   "side": "Asia",
+   "population_2025": 458573,
+   "ses_2023_score": 176,
+   "ses_group": "High (Top 13)",
+   "el_median_duration_min": 46.5,
+   "el_subscriber_hours": 617320.72,
+   "el_burden_per_100k_month": 22436.29,
+   "el_interruptions_per_100k_month": 37494.32,
+   "su_hours_per_100k_month": 16.86,
+   "su_median_duration_min": 217.7,
+   "pred_simple": 90.41,
+   "resid_simple": -43.91,
+   "resid_side": -18.05
+  },
+  {
+   "district": "Beşiktaş",
+   "side": "Europe",
+   "population_2025": 165895,
+   "ses_2023_score": 175,
+   "ses_group": "High (Top 13)",
+   "el_median_duration_min": 183.5,
+   "el_subscriber_hours": 778084.32,
+   "el_burden_per_100k_month": 78170.36,
+   "el_interruptions_per_100k_month": 102840.45,
+   "su_hours_per_100k_month": 20.64,
+   "su_median_duration_min": 150.8,
+   "pred_simple": 92.32,
+   "resid_simple": 91.18,
+   "resid_side": -12.83
+  },
+  {
+   "district": "Bakırköy",
+   "side": "Europe",
+   "population_2025": 218204,
+   "ses_2023_score": 164,
+   "ses_group": "High (Top 13)",
+   "el_median_duration_min": 195.0,
+   "el_subscriber_hours": 457936.08,
+   "el_burden_per_100k_month": 34977.67,
+   "el_interruptions_per_100k_month": 33071.88,
+   "su_hours_per_100k_month": 13.83,
+   "su_median_duration_min": 179.0,
+   "pred_simple": 113.29,
+   "resid_simple": 81.71,
+   "resid_side": -0.18
+  },
+  {
+   "district": "Maltepe",
+   "side": "Asia",
+   "population_2025": 525044,
+   "ses_2023_score": 163,
+   "ses_group": "High (Top 13)",
+   "el_median_duration_min": 48.0,
+   "el_subscriber_hours": 641590.65,
+   "el_burden_per_100k_month": 20366.25,
+   "el_interruptions_per_100k_month": 34899.46,
+   "su_hours_per_100k_month": 11.95,
+   "su_median_duration_min": 164.17,
+   "pred_simple": 115.19,
+   "resid_simple": -67.19,
+   "resid_side": -15.19
+  },
+  {
+   "district": "Üsküdar",
+   "side": "Asia",
+   "population_2025": 514294,
+   "ses_2023_score": 163,
+   "ses_group": "High (Top 13)",
+   "el_median_duration_min": 66.0,
+   "el_subscriber_hours": 753018.87,
+   "el_burden_per_100k_month": 24403.0,
+   "el_interruptions_per_100k_month": 32655.32,
+   "su_hours_per_100k_month": 15.77,
+   "su_median_duration_min": 135.45,
+   "pred_simple": 115.19,
+   "resid_simple": -49.19,
+   "resid_side": 2.81
+  },
+  {
+   "district": "Ataşehir",
+   "side": "Asia",
+   "population_2025": 412125,
+   "ses_2023_score": 162,
+   "ses_group": "High (Top 13)",
+   "el_median_duration_min": 56.0,
+   "el_subscriber_hours": 753575.68,
+   "el_burden_per_100k_month": 30475.21,
+   "el_interruptions_per_100k_month": 45946.17,
+   "su_hours_per_100k_month": 13.15,
+   "su_median_duration_min": 238.37,
+   "pred_simple": 117.1,
+   "resid_simple": -61.1,
+   "resid_side": -7.09
+  },
+  {
+   "district": "Tuzla",
+   "side": "Asia",
+   "population_2025": 313865,
+   "ses_2023_score": 161,
+   "ses_group": "High (Top 13)",
+   "el_median_duration_min": 55.0,
+   "el_subscriber_hours": 811914.55,
+   "el_burden_per_100k_month": 43113.79,
+   "el_interruptions_per_100k_month": 57928.14,
+   "su_hours_per_100k_month": 17.75,
+   "su_median_duration_min": 175.66,
+   "pred_simple": 119.01,
+   "resid_simple": -64.01,
+   "resid_side": -7.98
+  },
+  {
+   "district": "Sarıyer",
+   "side": "Europe",
+   "population_2025": 344883,
+   "ses_2023_score": 160,
+   "ses_group": "High (Top 13)",
+   "el_median_duration_min": 153.0,
+   "el_subscriber_hours": 1003331.98,
+   "el_burden_per_100k_month": 48486.59,
+   "el_interruptions_per_100k_month": 71507.34,
+   "su_hours_per_100k_month": 27.11,
+   "su_median_duration_min": 174.49,
+   "pred_simple": 120.91,
+   "resid_simple": 32.09,
+   "resid_side": -41.76
+  },
+  {
+   "district": "Kartal",
+   "side": "Asia",
+   "population_2025": 475630,
+   "ses_2023_score": 159,
+   "ses_group": "High (Top 13)",
+   "el_median_duration_min": 48.0,
+   "el_subscriber_hours": 708069.03,
+   "el_burden_per_100k_month": 24811.62,
+   "el_interruptions_per_100k_month": 32098.83,
+   "su_hours_per_100k_month": 8.64,
+   "su_median_duration_min": 160.21,
+   "pred_simple": 122.82,
+   "resid_simple": -74.82,
+   "resid_side": -14.77
+  },
+  {
+   "district": "Çekmeköy",
+   "side": "Asia",
+   "population_2025": 315959,
+   "ses_2023_score": 159,
+   "ses_group": "High (Top 13)",
+   "el_median_duration_min": 70.0,
+   "el_subscriber_hours": 669669.43,
+   "el_burden_per_100k_month": 35324.7,
+   "el_interruptions_per_100k_month": 39975.49,
+   "su_hours_per_100k_month": 4.84,
+   "su_median_duration_min": 183.52,
+   "pred_simple": 122.82,
+   "resid_simple": -52.82,
+   "resid_side": 7.23
+  },
+  {
+   "district": "Ümraniye",
+   "side": "Asia",
+   "population_2025": 728913,
+   "ses_2023_score": 158,
+   "ses_group": "High (Top 13)",
+   "el_median_duration_min": 62.0,
+   "el_subscriber_hours": 2056175.72,
+   "el_burden_per_100k_month": 47014.66,
+   "el_interruptions_per_100k_month": 59083.09,
+   "su_hours_per_100k_month": 7.0,
+   "su_median_duration_min": 196.66,
+   "pred_simple": 124.73,
+   "resid_simple": -62.73,
+   "resid_side": -0.67
+  },
+  {
+   "district": "Pendik",
+   "side": "Asia",
+   "population_2025": 752033,
+   "ses_2023_score": 153,
+   "ses_group": "High (Top 13)",
+   "el_median_duration_min": 57.0,
+   "el_subscriber_hours": 1510112.72,
+   "el_burden_per_100k_month": 33467.34,
+   "el_interruptions_per_100k_month": 45268.51,
+   "su_hours_per_100k_month": 7.73,
+   "su_median_duration_min": 173.83,
+   "pred_simple": 134.26,
+   "resid_simple": -77.26,
+   "resid_side": -5.15
+  },
+  {
+   "district": "Beylikdüzü",
+   "side": "Europe",
+   "population_2025": 422988,
+   "ses_2023_score": 152,
+   "ses_group": "High (Top 13)",
+   "el_median_duration_min": 263.5,
+   "el_subscriber_hours": 1760192.95,
+   "el_burden_per_100k_month": 69355.51,
+   "el_interruptions_per_100k_month": 47957.19,
+   "su_hours_per_100k_month": 5.93,
+   "su_median_duration_min": 194.02,
+   "pred_simple": 136.16,
+   "resid_simple": 127.34,
+   "resid_side": 69.58
+  },
+  {
+   "district": "Eyüpsultan",
+   "side": "Europe",
+   "population_2025": 425216,
+   "ses_2023_score": 152,
+   "ses_group": "Medium (14-26)",
+   "el_median_duration_min": 142.0,
+   "el_subscriber_hours": 2464544.98,
+   "el_burden_per_100k_month": 96599.73,
+   "el_interruptions_per_100k_month": 92824.0,
+   "su_hours_per_100k_month": 18.49,
+   "su_median_duration_min": 134.27,
+   "pred_simple": 136.16,
+   "resid_simple": 5.84,
+   "resid_side": -51.92
+  },
+  {
+   "district": "Başakşehir",
+   "side": "Europe",
+   "population_2025": 536797,
+   "ses_2023_score": 151,
+   "ses_group": "Medium (14-26)",
+   "el_median_duration_min": 197.0,
+   "el_subscriber_hours": 1795178.42,
+   "el_burden_per_100k_month": 55737.35,
+   "el_interruptions_per_100k_month": 64885.27,
+   "su_hours_per_100k_month": 12.29,
+   "su_median_duration_min": 167.88,
+   "pred_simple": 138.07,
+   "resid_simple": 58.93,
+   "resid_side": 3.18
+  },
+  {
+   "district": "Şişli",
+   "side": "Europe",
+   "population_2025": 261959,
+   "ses_2023_score": 151,
+   "ses_group": "Medium (14-26)",
+   "el_median_duration_min": 169.5,
+   "el_subscriber_hours": 1224479.65,
+   "el_burden_per_100k_month": 77905.3,
+   "el_interruptions_per_100k_month": 68858.17,
+   "su_hours_per_100k_month": 12.67,
+   "su_median_duration_min": 147.01,
+   "pred_simple": 138.07,
+   "resid_simple": 31.43,
+   "resid_side": -24.32
+  },
+  {
+   "district": "Sancaktepe",
+   "side": "Asia",
+   "population_2025": 507500,
+   "ses_2023_score": 149,
+   "ses_group": "Medium (14-26)",
+   "el_median_duration_min": 65.0,
+   "el_subscriber_hours": 1155020.13,
+   "el_burden_per_100k_month": 37931.7,
+   "el_interruptions_per_100k_month": 45198.03,
+   "su_hours_per_100k_month": 4.04,
+   "su_median_duration_min": 209.25,
+   "pred_simple": 141.88,
+   "resid_simple": -76.88,
+   "resid_side": 3.27
+  },
+  {
+   "district": "Beykoz",
+   "side": "Asia",
+   "population_2025": 246833,
+   "ses_2023_score": 148,
+   "ses_group": "Medium (14-26)",
+   "el_median_duration_min": 69.0,
+   "el_subscriber_hours": 464513.82,
+   "el_burden_per_100k_month": 31364.92,
+   "el_interruptions_per_100k_month": 46085.95,
+   "su_hours_per_100k_month": 41.05,
+   "su_median_duration_min": 196.37,
+   "pred_simple": 143.79,
+   "resid_simple": -74.79,
+   "resid_side": 7.38
+  },
+  {
+   "district": "Küçükçekmece",
+   "side": "Europe",
+   "population_2025": 785270,
+   "ses_2023_score": 148,
+   "ses_group": "Medium (14-26)",
+   "el_median_duration_min": 252.0,
+   "el_subscriber_hours": 2911798.03,
+   "el_burden_per_100k_month": 61800.36,
+   "el_interruptions_per_100k_month": 30592.75,
+   "su_hours_per_100k_month": 8.34,
+   "su_median_duration_min": 182.6,
+   "pred_simple": 143.79,
+   "resid_simple": 108.21,
+   "resid_side": 58.5
+  },
+  {
+   "district": "Kağıthane",
+   "side": "Europe",
+   "population_2025": 446420,
+   "ses_2023_score": 147,
+   "ses_group": "Medium (14-26)",
+   "el_median_duration_min": 226.0,
+   "el_subscriber_hours": 1289587.6,
+   "el_burden_per_100k_month": 48145.53,
+   "el_interruptions_per_100k_month": 27770.04,
+   "su_hours_per_100k_month": 13.52,
+   "su_median_duration_min": 217.57,
+   "pred_simple": 145.7,
+   "resid_simple": 80.3,
+   "resid_side": 32.6
+  },
+  {
+   "district": "Bahçelievler",
+   "side": "Europe",
+   "population_2025": 539035,
+   "ses_2023_score": 146,
+   "ses_group": "Medium (14-26)",
+   "el_median_duration_min": 199.0,
+   "el_subscriber_hours": 1678027.08,
+   "el_burden_per_100k_month": 51883.68,
+   "el_interruptions_per_100k_month": 36455.27,
+   "su_hours_per_100k_month": 4.79,
+   "su_median_duration_min": 201.7,
+   "pred_simple": 147.6,
+   "resid_simple": 51.4,
+   "resid_side": 5.71
+  },
+  {
+   "district": "Büyükçekmece",
+   "side": "Europe",
+   "population_2025": 283239,
+   "ses_2023_score": 145,
+   "ses_group": "Medium (14-26)",
+   "el_median_duration_min": 161.0,
+   "el_subscriber_hours": 1186125.93,
+   "el_burden_per_100k_month": 69795.35,
+   "el_interruptions_per_100k_month": 83301.2,
+   "su_hours_per_100k_month": 31.43,
+   "su_median_duration_min": 189.02,
+   "pred_simple": 149.51,
+   "resid_simple": 11.49,
+   "resid_side": -32.19
+  },
+  {
+   "district": "Adalar",
+   "side": "Asia",
+   "population_2025": 17489,
+   "ses_2023_score": 142,
+   "ses_group": "Medium (14-26)",
+   "el_median_duration_min": 89.0,
+   "el_subscriber_hours": 35593.87,
+   "el_burden_per_100k_month": 33920.24,
+   "el_interruptions_per_100k_month": 21486.84,
+   "su_hours_per_100k_month": 34.63,
+   "su_median_duration_min": 199.08,
+   "pred_simple": 155.23,
+   "resid_simple": -66.23,
+   "resid_side": 28.0
+  },
+  {
+   "district": "Bayrampaşa",
+   "side": "Europe",
+   "population_2025": 272978,
+   "ses_2023_score": 141,
+   "ses_group": "Medium (14-26)",
+   "el_median_duration_min": 175.0,
+   "el_subscriber_hours": 731130.32,
+   "el_burden_per_100k_month": 44639.15,
+   "el_interruptions_per_100k_month": 49468.58,
+   "su_hours_per_100k_month": 10.98,
+   "su_median_duration_min": 131.22,
+   "pred_simple": 157.13,
+   "resid_simple": 17.87,
+   "resid_side": -17.77
+  },
+  {
+   "district": "Avcılar",
+   "side": "Europe",
+   "population_2025": 440663,
+   "ses_2023_score": 140,
+   "ses_group": "Medium (14-26)",
+   "el_median_duration_min": 301.0,
+   "el_subscriber_hours": 3481901.43,
+   "el_burden_per_100k_month": 131691.77,
+   "el_interruptions_per_100k_month": 73354.17,
+   "su_hours_per_100k_month": 7.51,
+   "su_median_duration_min": 249.82,
+   "pred_simple": 159.04,
+   "resid_simple": 141.96,
+   "resid_side": 108.33
+  },
+  {
+   "district": "Güngören",
+   "side": "Europe",
+   "population_2025": 251242,
+   "ses_2023_score": 138,
+   "ses_group": "Medium (14-26)",
+   "el_median_duration_min": 263.0,
+   "el_subscriber_hours": 513307.95,
+   "el_burden_per_100k_month": 34051.36,
+   "el_interruptions_per_100k_month": 32324.28,
+   "su_hours_per_100k_month": 9.33,
+   "su_median_duration_min": 170.7,
+   "pred_simple": 162.85,
+   "resid_simple": 100.15,
+   "resid_side": 70.54
+  },
+  {
+   "district": "Bağcılar",
+   "side": "Europe",
+   "population_2025": 707635,
+   "ses_2023_score": 137,
+   "ses_group": "Low (Bottom 13)",
+   "el_median_duration_min": 266.0,
+   "el_subscriber_hours": 1718611.1,
+   "el_burden_per_100k_month": 40477.81,
+   "el_interruptions_per_100k_month": 37362.13,
+   "su_hours_per_100k_month": 6.18,
+   "su_median_duration_min": 180.03,
+   "pred_simple": 164.76,
+   "resid_simple": 101.24,
+   "resid_side": 73.65
+  },
+  {
+   "district": "Gaziosmanpaşa",
+   "side": "Europe",
+   "population_2025": 478395,
+   "ses_2023_score": 136,
+   "ses_group": "Low (Bottom 13)",
+   "el_median_duration_min": 226.0,
+   "el_subscriber_hours": 1585276.75,
+   "el_burden_per_100k_month": 55229.0,
+   "el_interruptions_per_100k_month": 53516.62,
+   "su_hours_per_100k_month": 6.13,
+   "su_median_duration_min": 200.5,
+   "pred_simple": 166.67,
+   "resid_simple": 59.33,
+   "resid_side": 33.75
+  },
+  {
+   "district": "Beyoğlu",
+   "side": "Europe",
+   "population_2025": 215991,
+   "ses_2023_score": 135,
+   "ses_group": "Low (Bottom 13)",
+   "el_median_duration_min": 196.0,
+   "el_subscriber_hours": 1540442.07,
+   "el_burden_per_100k_month": 118866.22,
+   "el_interruptions_per_100k_month": 95807.16,
+   "su_hours_per_100k_month": 20.97,
+   "su_median_duration_min": 149.27,
+   "pred_simple": 168.57,
+   "resid_simple": 27.43,
+   "resid_side": 3.86
+  },
+  {
+   "district": "Silivri",
+   "side": "Europe",
+   "population_2025": 240029,
+   "ses_2023_score": 135,
+   "ses_group": "Low (Bottom 13)",
+   "el_median_duration_min": 106.0,
+   "el_subscriber_hours": 2146809.92,
+   "el_burden_per_100k_month": 149066.01,
+   "el_interruptions_per_100k_month": 145339.59,
+   "su_hours_per_100k_month": 48.38,
+   "su_median_duration_min": 161.62,
+   "pred_simple": 168.57,
+   "resid_simple": -62.57,
+   "resid_side": -86.14
+  },
+  {
+   "district": "Sultanbeyli",
+   "side": "Asia",
+   "population_2025": 378908,
+   "ses_2023_score": 135,
+   "ses_group": "Low (Bottom 13)",
+   "el_median_duration_min": 71.0,
+   "el_subscriber_hours": 704198.72,
+   "el_burden_per_100k_month": 30974.92,
+   "el_interruptions_per_100k_month": 29499.82,
+   "su_hours_per_100k_month": 8.01,
+   "su_median_duration_min": 187.73,
+   "pred_simple": 168.57,
+   "resid_simple": -97.57,
+   "resid_side": 10.74
+  },
+  {
+   "district": "Esenyurt",
+   "side": "Europe",
+   "population_2025": 1003905,
+   "ses_2023_score": 134,
+   "ses_group": "Low (Bottom 13)",
+   "el_median_duration_min": 235.0,
+   "el_subscriber_hours": 3852621.92,
+   "el_burden_per_100k_month": 63960.6,
+   "el_interruptions_per_100k_month": 34041.2,
+   "su_hours_per_100k_month": 5.8,
+   "su_median_duration_min": 179.73,
+   "pred_simple": 170.48,
+   "resid_simple": 64.52,
+   "resid_side": 42.96
+  },
+  {
+   "district": "Esenler",
+   "side": "Europe",
+   "population_2025": 419878,
+   "ses_2023_score": 133,
+   "ses_group": "Low (Bottom 13)",
+   "el_median_duration_min": 224.5,
+   "el_subscriber_hours": 1459637.6,
+   "el_burden_per_100k_month": 57938.96,
+   "el_interruptions_per_100k_month": 41377.38,
+   "su_hours_per_100k_month": 9.48,
+   "su_median_duration_min": 125.83,
+   "pred_simple": 172.39,
+   "resid_simple": 52.11,
+   "resid_side": 32.56
+  },
+  {
+   "district": "Zeytinburnu",
+   "side": "Europe",
+   "population_2025": 275471,
+   "ses_2023_score": 133,
+   "ses_group": "Low (Bottom 13)",
+   "el_median_duration_min": 128.0,
+   "el_subscriber_hours": 1042993.3,
+   "el_burden_per_100k_month": 63103.64,
+   "el_interruptions_per_100k_month": 90482.91,
+   "su_hours_per_100k_month": 11.34,
+   "su_median_duration_min": 161.61,
+   "pred_simple": 172.39,
+   "resid_simple": -44.39,
+   "resid_side": -63.94
+  },
+  {
+   "district": "Arnavutköy",
+   "side": "Europe",
+   "population_2025": 358469,
+   "ses_2023_score": 131,
+   "ses_group": "Low (Bottom 13)",
+   "el_median_duration_min": 98.0,
+   "el_subscriber_hours": 1434901.83,
+   "el_burden_per_100k_month": 66714.36,
+   "el_interruptions_per_100k_month": 75803.67,
+   "su_hours_per_100k_month": 26.93,
+   "su_median_duration_min": 216.64,
+   "pred_simple": 176.2,
+   "resid_simple": -78.2,
+   "resid_side": -93.73
+  },
+  {
+   "district": "Sultangazi",
+   "side": "Europe",
+   "population_2025": 529306,
+   "ses_2023_score": 131,
+   "ses_group": "Low (Bottom 13)",
+   "el_median_duration_min": 220.0,
+   "el_subscriber_hours": 1693277.77,
+   "el_burden_per_100k_month": 53317.54,
+   "el_interruptions_per_100k_month": 70524.67,
+   "su_hours_per_100k_month": 13.08,
+   "su_median_duration_min": 152.58,
+   "pred_simple": 176.2,
+   "resid_simple": 43.8,
+   "resid_side": 28.27
+  },
+  {
+   "district": "Fatih",
+   "side": "Europe",
+   "population_2025": 351786,
+   "ses_2023_score": 128,
+   "ses_group": "Low (Bottom 13)",
+   "el_median_duration_min": 183.0,
+   "el_subscriber_hours": 2160725.38,
+   "el_burden_per_100k_month": 102369.31,
+   "el_interruptions_per_100k_month": 92438.54,
+   "su_hours_per_100k_month": 17.8,
+   "su_median_duration_min": 120.1,
+   "pred_simple": 181.92,
+   "resid_simple": 1.08,
+   "resid_side": -8.41
+  },
+  {
+   "district": "Şile",
+   "side": "Asia",
+   "population_2025": 50090,
+   "ses_2023_score": 128,
+   "ses_group": "Low (Bottom 13)",
+   "el_median_duration_min": 69.0,
+   "el_subscriber_hours": 288562.5,
+   "el_burden_per_100k_month": 96014.67,
+   "el_interruptions_per_100k_month": 122704.8,
+   "su_hours_per_100k_month": 74.38,
+   "su_median_duration_min": 179.12,
+   "pred_simple": 181.92,
+   "resid_simple": -112.92,
+   "resid_side": 9.47
+  },
+  {
+   "district": "Çatalca",
+   "side": "Europe",
+   "population_2025": 81143,
+   "ses_2023_score": 127,
+   "ses_group": "Low (Bottom 13)",
+   "el_median_duration_min": 61.0,
+   "el_subscriber_hours": 633825.32,
+   "el_burden_per_100k_month": 130186.9,
+   "el_interruptions_per_100k_month": 240126.07,
+   "su_hours_per_100k_month": 61.6,
+   "su_median_duration_min": 165.25,
+   "pred_simple": 183.82,
+   "resid_simple": -122.82,
+   "resid_side": -130.31
+  }
+ ],
+ "burden": {
+  "total_subscriber_hours": 51714086,
+  "top1_share": 0.346,
+  "teias_share": 0.0539,
+  "spearman": {
+   "all": {
+    "rho": -0.542,
+    "p": 0.0004,
+    "n": 39
+   },
+   "europe": {
+    "rho": -0.229,
+    "p": 0.2699,
+    "n": 25
+   },
+   "asia": {
+    "rho": -0.619,
+    "p": 0.0183,
+    "n": 14
+   },
+   "water_all": {
+    "rho": -0.1,
+    "p": 0.5428,
+    "n": 39
+   }
+  }
+ },
+ "timing": {
+  "el_hour_share": [
+   3.4,
+   3.08,
+   3.4,
+   2.34,
+   1.37,
+   1.53,
+   2.23,
+   2.87,
+   5.13,
+   7.33,
+   6.85,
+   6.44,
+   5.81,
+   5.32,
+   5.56,
+   5.3,
+   5.82,
+   5.38,
+   4.92,
+   3.97,
+   3.67,
+   3.25,
+   2.82,
+   2.22
+  ],
+  "su_hour_share": [
+   0.74,
+   0.87,
+   0.51,
+   0.32,
+   0.34,
+   0.39,
+   0.34,
+   0.44,
+   3.06,
+   10.9,
+   14.41,
+   12.85,
+   8.66,
+   8.77,
+   10.5,
+   8.37,
+   6.73,
+   3.04,
+   2.01,
+   1.62,
+   1.33,
+   1.47,
+   1.09,
+   1.23
+  ],
+  "blocks": [
+   {
+    "block": "Night (00:00-06:00)",
+    "el_outages": 9499.0,
+    "el_share_%": 15.1,
+    "el_median_min": 21.0,
+    "su_outages": 378.0,
+    "su_share_%": 3.2,
+    "su_median_min": 297.4
+   },
+   {
+    "block": "Morning (06:00-12:00)",
+    "el_outages": 19376.0,
+    "el_share_%": 30.8,
+    "el_median_min": 170.0,
+    "su_outages": 5005.0,
+    "su_share_%": 42.0,
+    "su_median_min": 179.1
+   },
+   {
+    "block": "Afternoon (12:00-18:00)",
+    "el_outages": 20848.0,
+    "el_share_%": 33.2,
+    "el_median_min": 129.0,
+    "su_outages": 5489.0,
+    "su_share_%": 46.1,
+    "su_median_min": 159.8
+   },
+   {
+    "block": "Evening (18:00-24:00)",
+    "el_outages": 13099.0,
+    "el_share_%": 20.9,
+    "el_median_min": 136.0,
+    "su_outages": 1041.0,
+    "su_share_%": 8.7,
+    "su_median_min": 190.8
+   }
+  ],
+  "el_monthly": [
+   {
+    "month": "2026-01",
+    "outages": 13143,
+    "median_min": 160.0,
+    "subscriber_hours_million": 12.63
+   },
+   {
+    "month": "2026-02",
+    "outages": 10788,
+    "median_min": 139.0,
+    "subscriber_hours_million": 8.0
+   },
+   {
+    "month": "2026-03",
+    "outages": 10167,
+    "median_min": 123.0,
+    "subscriber_hours_million": 7.87
+   },
+   {
+    "month": "2026-04",
+    "outages": 10147,
+    "median_min": 114.0,
+    "subscriber_hours_million": 7.48
+   },
+   {
+    "month": "2026-05",
+    "outages": 8775,
+    "median_min": 109.0,
+    "subscriber_hours_million": 6.71
+   },
+   {
+    "month": "2026-06",
+    "outages": 9802,
+    "median_min": 96.0,
+    "subscriber_hours_million": 9.03
+   }
+  ],
+  "su_month_of_year": [
+   {
+    "month": "Jan",
+    "avg_outages": 520.5,
+    "n_months": 2
+   },
+   {
+    "month": "Feb",
+    "avg_outages": 433.0,
+    "n_months": 1
+   },
+   {
+    "month": "Mar",
+    "avg_outages": 424.0,
+    "n_months": 1
+   },
+   {
+    "month": "Apr",
+    "avg_outages": 388.0,
+    "n_months": 1
+   },
+   {
+    "month": "May",
+    "avg_outages": 445.0,
+    "n_months": 1
+   },
+   {
+    "month": "Jun",
+    "avg_outages": 571.0,
+    "n_months": 2
+   },
+   {
+    "month": "Jul",
+    "avg_outages": 568.5,
+    "n_months": 2
+   },
+   {
+    "month": "Aug",
+    "avg_outages": 697.5,
+    "n_months": 2
+   },
+   {
+    "month": "Sep",
+    "avg_outages": 713.0,
+    "n_months": 2
+   },
+   {
+    "month": "Oct",
+    "avg_outages": 625.0,
+    "n_months": 2
+   },
+   {
+    "month": "Nov",
+    "avg_outages": 588.0,
+    "n_months": 2
+   },
+   {
+    "month": "Dec",
+    "avg_outages": 617.0,
+    "n_months": 2
+   }
+  ]
+ },
+ "records": {
+  "electricity": [
+   {
+    "district": "Maltepe",
+    "side": "Asia",
+    "start_tr": "2026-06-02 13:45",
+    "hours": 121.9,
+    "effected_subscribers": 24,
+    "type": "Administrative (demolition / new connection)",
+    "reason": "Yıkımdan Kesme - Hattan kesme"
+   },
+   {
+    "district": "Beykoz",
+    "side": "Asia",
+    "start_tr": "2026-05-21 09:20",
+    "hours": 106.1,
+    "effected_subscribers": 76,
+    "type": "Administrative (demolition / new connection)",
+    "reason": "Yeni Bağlantı - AG-Yeni bağlantı"
+   },
+   {
+    "district": "Maltepe",
+    "side": "Asia",
+    "start_tr": "2026-03-02 16:53",
+    "hours": 94.8,
+    "effected_subscribers": 108,
+    "type": "Administrative (demolition / new connection)",
+    "reason": "Yıkımdan Kesme - Hattan kesme"
+   },
+   {
+    "district": "Şişli",
+    "side": "Europe",
+    "start_tr": "2026-02-17 14:56",
+    "hours": 79.4,
+    "effected_subscribers": 268,
+    "type": "Reason not entered",
+    "reason": "Kesinti Sebebi Girilmemistir"
+   },
+   {
+    "district": "Ataşehir",
+    "side": "Asia",
+    "start_tr": "2026-06-24 16:32",
+    "hours": 75.0,
+    "effected_subscribers": 1,
+    "type": "Administrative (demolition / new connection)",
+    "reason": "Yeni Bağlantı - AG-Yeni bağlantı"
+   },
+   {
+    "district": "Fatih",
+    "side": "Europe",
+    "start_tr": "2026-03-11 06:25",
+    "hours": 39.1,
+    "effected_subscribers": 208,
+    "type": "Fault or network work",
+    "reason": "Kablo Arizasi"
+   },
+   {
+    "district": "Kağıthane",
+    "side": "Europe",
+    "start_tr": "2026-01-22 11:10",
+    "hours": 38.8,
+    "effected_subscribers": 263,
+    "type": "Fault or network work",
+    "reason": "Kablo Arizasi"
+   },
+   {
+    "district": "Pendik",
+    "side": "Asia",
+    "start_tr": "2026-01-26 13:29",
+    "hours": 33.5,
+    "effected_subscribers": 14,
+    "type": "Fault or network work",
+    "reason": "Tesis veya iscilik Hatasi - Yer altı Kablosunun beslendiği yer"
+   },
+   {
+    "district": "Sancaktepe",
+    "side": "Asia",
+    "start_tr": "2026-01-19 17:32",
+    "hours": 27.4,
+    "effected_subscribers": 251,
+    "type": "Fault or network work",
+    "reason": "-Ekonomik Ömür - Kablo Kopma/Sıyrılma"
+   },
+   {
+    "district": "Kartal",
+    "side": "Asia",
+    "start_tr": "2026-06-17 16:51",
+    "hours": 27.0,
+    "effected_subscribers": 206,
+    "type": "Administrative (demolition / new connection)",
+    "reason": "Yeni Bağlantı - AG-Yeni bağlantı"
+   }
+  ],
+  "water": [
+   {
+    "district": "Eyüpsultan",
+    "start_dt": "2023-09-08 16:33",
+    "hours": 316.4,
+    "reason": "100 MM ÇAPLI ŞEBEKE HATTI ARIZASI"
+   },
+   {
+    "district": "Arnavutköy",
+    "start_dt": "2023-09-11 09:40",
+    "hours": 46.3,
+    "reason": "ARIZA SEBEBİ İLE BASINÇ DÜŞÜKLÜĞÜ"
+   },
+   {
+    "district": "Eyüpsultan",
+    "start_dt": "2023-09-11 09:40",
+    "hours": 46.3,
+    "reason": "ARIZA SEBEBİ İLE BASINÇ DÜŞÜKLÜĞÜ"
+   },
+   {
+    "district": "Pendik",
+    "start_dt": "2023-09-03 02:10",
+    "hours": 35.8,
+    "reason": "500 MM ÇAPLI ANA İSALE HATTI ARIZASI"
+   },
+   {
+    "district": "Silivri",
+    "start_dt": "2022-07-26 11:26",
+    "hours": 28.7,
+    "reason": "BASINÇ DÜŞÜKLÜĞÜ"
+   },
+   {
+    "district": "Silivri",
+    "start_dt": "2022-07-08 19:28",
+    "hours": 28.6,
+    "reason": "BASINÇ DÜŞÜKLÜĞÜ"
+   },
+   {
+    "district": "Kadıköy",
+    "start_dt": "2023-04-14 00:02",
+    "hours": 26.5,
+    "reason": "100 MM ÇAPLI ŞEBEKE HATTI ARIZASI"
+   },
+   {
+    "district": "Fatih",
+    "start_dt": "2023-04-20 05:52",
+    "hours": 26.1,
+    "reason": "100 MM ÇAPLI ŞEBEKE HATTI ARIZASI"
+   },
+   {
+    "district": "Çatalca",
+    "start_dt": "2023-03-16 21:44",
+    "hours": 26.1,
+    "reason": "BASINÇ DÜŞÜKLÜĞÜ"
+   },
+   {
+    "district": "Küçükçekmece",
+    "start_dt": "2024-02-11 20:47",
+    "hours": 25.2,
+    "reason": "100 MM ÇAPLI ŞEBEKE HATTI ARIZASI"
+   }
+  ],
+  "longest_any": {
+   "district": "Maltepe",
+   "hours": 121.9,
+   "reason": "Yıkımdan Kesme - Hattan kesme"
+  },
+  "longest_fault": {
+   "district": "Fatih",
+   "hours": 39.1,
+   "date": "2026-03-11",
+   "reason": "Kablo Arizasi"
+  },
+  "max_per_district": [
+   {
+    "district": "Maltepe",
+    "side": "Asia",
+    "hours": 121.9,
+    "type": "Administrative (demolition / new connection)",
+    "reason": "Yıkımdan Kesme - Hattan kesme"
+   },
+   {
+    "district": "Beykoz",
+    "side": "Asia",
+    "hours": 106.1,
+    "type": "Administrative (demolition / new connection)",
+    "reason": "Yeni Bağlantı - AG-Yeni bağlantı"
+   },
+   {
+    "district": "Şişli",
+    "side": "Europe",
+    "hours": 79.4,
+    "type": "Reason not entered",
+    "reason": "Kesinti Sebebi Girilmemistir"
+   },
+   {
+    "district": "Ataşehir",
+    "side": "Asia",
+    "hours": 75.0,
+    "type": "Administrative (demolition / new connection)",
+    "reason": "Yeni Bağlantı - AG-Yeni bağlantı"
+   },
+   {
+    "district": "Fatih",
+    "side": "Europe",
+    "hours": 39.1,
+    "type": "Fault or network work",
+    "reason": "Kablo Arizasi"
+   },
+   {
+    "district": "Kağıthane",
+    "side": "Europe",
+    "hours": 38.8,
+    "type": "Fault or network work",
+    "reason": "Kablo Arizasi"
+   },
+   {
+    "district": "Pendik",
+    "side": "Asia",
+    "hours": 33.5,
+    "type": "Fault or network work",
+    "reason": "Tesis veya iscilik Hatasi - Yer altı Kablosunun beslendiği yer"
+   },
+   {
+    "district": "Sancaktepe",
+    "side": "Asia",
+    "hours": 27.4,
+    "type": "Fault or network work",
+    "reason": "-Ekonomik Ömür - Kablo Kopma/Sıyrılma"
+   },
+   {
+    "district": "Kartal",
+    "side": "Asia",
+    "hours": 27.0,
+    "type": "Administrative (demolition / new connection)",
+    "reason": "Yeni Bağlantı - AG-Yeni bağlantı"
+   },
+   {
+    "district": "Gaziosmanpaşa",
+    "side": "Europe",
+    "hours": 24.6,
+    "type": "Fault or network work",
+    "reason": "Kablo Arizasi"
+   },
+   {
+    "district": "Tuzla",
+    "side": "Asia",
+    "hours": 24.2,
+    "type": "Fault or network work",
+    "reason": "Asiri Yuk - Yer altı Kablosunun beslendiği yer"
+   },
+   {
+    "district": "Çekmeköy",
+    "side": "Asia",
+    "hours": 23.9,
+    "type": "Fault or network work",
+    "reason": "Tesis veya iscilik Hatasi - Muf Arızası"
+   },
+   {
+    "district": "Eyüpsultan",
+    "side": "Europe",
+    "hours": 21.5,
+    "type": "Fault or network work",
+    "reason": "Modüler Hücre Arizasi"
+   },
+   {
+    "district": "Kadıköy",
+    "side": "Asia",
+    "hours": 21.0,
+    "type": "Fault or network work",
+    "reason": "-Ekonomik Ömür - Yer altı Kablosunun beslendiği yer"
+   },
+   {
+    "district": "Küçükçekmece",
+    "side": "Europe",
+    "hours": 20.2,
+    "type": "Fault or network work",
+    "reason": "Kablo Arizasi"
+   },
+   {
+    "district": "Başakşehir",
+    "side": "Europe",
+    "hours": 17.2,
+    "type": "Fault or network work",
+    "reason": "Kablo Arizasi"
+   },
+   {
+    "district": "Güngören",
+    "side": "Europe",
+    "hours": 15.9,
+    "type": "Fault or network work",
+    "reason": "Sebeke Çalismasi"
+   },
+   {
+    "district": "Sultanbeyli",
+    "side": "Asia",
+    "hours": 14.5,
+    "type": "Fault or network work",
+    "reason": "-Ekonomik Ömür - Yer altı Kablosunun beslendiği yer"
+   },
+   {
+    "district": "Üsküdar",
+    "side": "Asia",
+    "hours": 12.8,
+    "type": "Fault or network work",
+    "reason": "-Ekonomik Ömür - Yer altı Kablosunun beslendiği yer"
+   },
+   {
+    "district": "Esenyurt",
+    "side": "Europe",
+    "hours": 12.4,
+    "type": "Fault or network work",
+    "reason": "Kablo Arizasi"
+   },
+   {
+    "district": "Beyoğlu",
+    "side": "Europe",
+    "hours": 11.9,
+    "type": "Fault or network work",
+    "reason": "Kablo Arizasi"
+   },
+   {
+    "district": "Büyükçekmece",
+    "side": "Europe",
+    "hours": 11.8,
+    "type": "Fault or network work",
+    "reason": "Asiri Yük Arizasi"
+   },
+   {
+    "district": "Silivri",
+    "side": "Europe",
+    "hours": 11.5,
+    "type": "Fault or network work",
+    "reason": "Kablo Arizasi"
+   },
+   {
+    "district": "Sultangazi",
+    "side": "Europe",
+    "hours": 11.2,
+    "type": "Fault or network work",
+    "reason": "Kablo Arizasi"
+   },
+   {
+    "district": "Arnavutköy",
+    "side": "Europe",
+    "hours": 11.0,
+    "type": "Fault or network work",
+    "reason": "Kablo Arizasi"
+   },
+   {
+    "district": "Avcılar",
+    "side": "Europe",
+    "hours": 11.0,
+    "type": "Fault or network work",
+    "reason": "Kablo Arizasi"
+   },
+   {
+    "district": "Beylikdüzü",
+    "side": "Europe",
+    "hours": 10.8,
+    "type": "Fault or network work",
+    "reason": "Kablo Arizasi"
+   },
+   {
+    "district": "Bağcılar",
+    "side": "Europe",
+    "hours": 10.5,
+    "type": "Fault or network work",
+    "reason": "Kablo Vurugu"
+   },
+   {
+    "district": "Esenler",
+    "side": "Europe",
+    "hours": 10.4,
+    "type": "Fault or network work",
+    "reason": "Kablo Vurugu"
+   },
+   {
+    "district": "Zeytinburnu",
+    "side": "Europe",
+    "hours": 10.2,
+    "type": "Fault or network work",
+    "reason": "Buat Arizasi"
+   },
+   {
+    "district": "Bahçelievler",
+    "side": "Europe",
+    "hours": 10.1,
+    "type": "Fault or network work",
+    "reason": "Kablo Vurugu"
+   },
+   {
+    "district": "Sarıyer",
+    "side": "Europe",
+    "hours": 10.0,
+    "type": "Fault or network work",
+    "reason": "Kablo Arizasi"
+   },
+   {
+    "district": "Ümraniye",
+    "side": "Asia",
+    "hours": 10.0,
+    "type": "Fault or network work",
+    "reason": "-Can ve Mal Güvenliği Riski - Ölçü Devre Kontrol"
+   },
+   {
+    "district": "Bayrampaşa",
+    "side": "Europe",
+    "hours": 10.0,
+    "type": "Fault or network work",
+    "reason": "Kablo Arizasi"
+   },
+   {
+    "district": "Bakırköy",
+    "side": "Europe",
+    "hours": 10.0,
+    "type": "Fault or network work",
+    "reason": "Kablo Arizasi"
+   },
+   {
+    "district": "Beşiktaş",
+    "side": "Europe",
+    "hours": 10.0,
+    "type": "Fault or network work",
+    "reason": "Kablo Arizasi"
+   },
+   {
+    "district": "Çatalca",
+    "side": "Europe",
+    "hours": 10.0,
+    "type": "Fault or network work",
+    "reason": "Sigorta Atmasi"
+   },
+   {
+    "district": "Şile",
+    "side": "Asia",
+    "hours": 10.0,
+    "type": "Fault or network work",
+    "reason": "- Arıza manevrası  - Hücre Arıza"
+   },
+   {
+    "district": "Adalar",
+    "side": "Asia",
+    "hours": 9.8,
+    "type": "Fault or network work",
+    "reason": "Agac ve Dis Etkenler - Yer altı Kablosunun beslendiği yer"
+   }
+  ]
+ },
+ "water_causes": {
+  "groups": [
+   "Low (Bottom 13)",
+   "Medium (14-26)",
+   "High (Top 13)"
+  ],
+  "causes": [
+   "Energy, pumping or treatment",
+   "Low pressure",
+   "Main transmission line",
+   "Network pipe failure",
+   "Network works and valves"
+  ],
+  "counts": [
+   [
+    157,
+    189,
+    103
+   ],
+   [
+    217,
+    133,
+    101
+   ],
+   [
+    161,
+    201,
+    142
+   ],
+   [
+    3403,
+    2836,
+    3372
+   ],
+   [
+    379,
+    223,
+    296
+   ]
+  ]
+ },
+ "residuals": {
+  "simple": {
+   "intercept": 425.9,
+   "slope": -1.91,
+   "r2": 0.102,
+   "p": 0.0479
+  },
+  "side": {
+   "intercept": 178.0,
+   "ses": 0.1,
+   "asia": -131.9,
+   "r2": 0.651
+  }
+ },
+ "priority": {
+  "ck_bogazici": [
+   {
+    "district": "Esenyurt",
+    "population_2025": 1003905,
+    "ses_2023_score": 134,
+    "ses_group": "Low (Bottom 13)",
+    "el_burden_per_100k_month": 63960.6,
+    "el_median_duration_min": 235.0,
+    "low_ses_rank": 82.1,
+    "burden_rank": 56.0,
+    "population_rank": 100.0,
+    "priority_score": 79.4
+   },
+   {
+    "district": "Fatih",
+    "population_2025": 351786,
+    "ses_2023_score": 128,
+    "ses_group": "Low (Bottom 13)",
+    "el_burden_per_100k_month": 102369.3,
+    "el_median_duration_min": 183.0,
+    "low_ses_rank": 96.2,
+    "burden_rank": 84.0,
+    "population_rank": 48.0,
+    "priority_score": 76.1
+   },
+   {
+    "district": "Avcılar",
+    "population_2025": 440663,
+    "ses_2023_score": 140,
+    "ses_group": "Medium (14-26)",
+    "el_burden_per_100k_month": 131691.8,
+    "el_median_duration_min": 301.0,
+    "low_ses_rank": 64.1,
+    "burden_rank": 96.0,
+    "population_rank": 68.0,
+    "priority_score": 76.0
+   },
+   {
+    "district": "Arnavutköy",
+    "population_2025": 358469,
+    "ses_2023_score": 131,
+    "ses_group": "Low (Bottom 13)",
+    "el_burden_per_100k_month": 66714.4,
+    "el_median_duration_min": 98.0,
+    "low_ses_rank": 91.0,
+    "burden_rank": 60.0,
+    "population_rank": 52.0,
+    "priority_score": 67.7
+   },
+   {
+    "district": "Sultangazi",
+    "population_2025": 529306,
+    "ses_2023_score": 131,
+    "ses_group": "Low (Bottom 13)",
+    "el_burden_per_100k_month": 53317.5,
+    "el_median_duration_min": 220.0,
+    "low_ses_rank": 91.0,
+    "burden_rank": 32.0,
+    "population_rank": 80.0,
+    "priority_score": 67.7
+   },
+   {
+    "district": "Silivri",
+    "population_2025": 240029,
+    "ses_2023_score": 135,
+    "ses_group": "Low (Bottom 13)",
+    "el_burden_per_100k_month": 149066.0,
+    "el_median_duration_min": 106.0,
+    "low_ses_rank": 76.9,
+    "burden_rank": 100.0,
+    "population_rank": 20.0,
+    "priority_score": 65.6
+   },
+   {
+    "district": "Çatalca",
+    "population_2025": 81143,
+    "ses_2023_score": 127,
+    "ses_group": "Low (Bottom 13)",
+    "el_burden_per_100k_month": 130186.9,
+    "el_median_duration_min": 61.0,
+    "low_ses_rank": 100.0,
+    "burden_rank": 92.0,
+    "population_rank": 4.0,
+    "priority_score": 65.3
+   },
+   {
+    "district": "Küçükçekmece",
+    "population_2025": 785270,
+    "ses_2023_score": 148,
+    "ses_group": "Medium (14-26)",
+    "el_burden_per_100k_month": 61800.4,
+    "el_median_duration_min": 252.0,
+    "low_ses_rank": 47.4,
+    "burden_rank": 48.0,
+    "population_rank": 96.0,
+    "priority_score": 63.8
+   },
+   {
+    "district": "Esenler",
+    "population_2025": 419878,
+    "ses_2023_score": 133,
+    "ses_group": "Low (Bottom 13)",
+    "el_burden_per_100k_month": 57939.0,
+    "el_median_duration_min": 224.5,
+    "low_ses_rank": 85.9,
+    "burden_rank": 44.0,
+    "population_rank": 56.0,
+    "priority_score": 62.0
+   },
+   {
+    "district": "Gaziosmanpaşa",
+    "population_2025": 478395,
+    "ses_2023_score": 136,
+    "ses_group": "Low (Bottom 13)",
+    "el_burden_per_100k_month": 55229.0,
+    "el_median_duration_min": 226.0,
+    "low_ses_rank": 71.8,
+    "burden_rank": 36.0,
+    "population_rank": 76.0,
+    "priority_score": 61.3
+   },
+   {
+    "district": "Eyüpsultan",
+    "population_2025": 425216,
+    "ses_2023_score": 152,
+    "ses_group": "Medium (14-26)",
+    "el_burden_per_100k_month": 96599.7,
+    "el_median_duration_min": 142.0,
+    "low_ses_rank": 34.6,
+    "burden_rank": 80.0,
+    "population_rank": 64.0,
+    "priority_score": 59.5
+   },
+   {
+    "district": "Beyoğlu",
+    "population_2025": 215991,
+    "ses_2023_score": 135,
+    "ses_group": "Low (Bottom 13)",
+    "el_burden_per_100k_month": 118866.2,
+    "el_median_duration_min": 196.0,
+    "low_ses_rank": 76.9,
+    "burden_rank": 88.0,
+    "population_rank": 12.0,
+    "priority_score": 59.0
+   },
+   {
+    "district": "Zeytinburnu",
+    "population_2025": 275471,
+    "ses_2023_score": 133,
+    "ses_group": "Low (Bottom 13)",
+    "el_burden_per_100k_month": 63103.6,
+    "el_median_duration_min": 128.0,
+    "low_ses_rank": 85.9,
+    "burden_rank": 52.0,
+    "population_rank": 36.0,
+    "priority_score": 58.0
+   },
+   {
+    "district": "Bağcılar",
+    "population_2025": 707635,
+    "ses_2023_score": 137,
+    "ses_group": "Low (Bottom 13)",
+    "el_burden_per_100k_month": 40477.8,
+    "el_median_duration_min": 266.0,
+    "low_ses_rank": 69.2,
+    "burden_rank": 12.0,
+    "population_rank": 92.0,
+    "priority_score": 57.7
+   },
+   {
+    "district": "Bahçelievler",
+    "population_2025": 539035,
+    "ses_2023_score": 146,
+    "ses_group": "Medium (14-26)",
+    "el_burden_per_100k_month": 51883.7,
+    "el_median_duration_min": 199.0,
+    "low_ses_rank": 53.8,
+    "burden_rank": 28.0,
+    "population_rank": 88.0,
+    "priority_score": 56.6
+   },
+   {
+    "district": "Büyükçekmece",
+    "population_2025": 283239,
+    "ses_2023_score": 145,
+    "ses_group": "Medium (14-26)",
+    "el_burden_per_100k_month": 69795.4,
+    "el_median_duration_min": 161.0,
+    "low_ses_rank": 56.4,
+    "burden_rank": 68.0,
+    "population_rank": 40.0,
+    "priority_score": 54.8
+   },
+   {
+    "district": "Başakşehir",
+    "population_2025": 536797,
+    "ses_2023_score": 151,
+    "ses_group": "Medium (14-26)",
+    "el_burden_per_100k_month": 55737.3,
+    "el_median_duration_min": 197.0,
+    "low_ses_rank": 39.7,
+    "burden_rank": 40.0,
+    "population_rank": 84.0,
+    "priority_score": 54.6
+   },
+   {
+    "district": "Beylikdüzü",
+    "population_2025": 422988,
+    "ses_2023_score": 152,
+    "ses_group": "High (Top 13)",
+    "el_burden_per_100k_month": 69355.5,
+    "el_median_duration_min": 263.5,
+    "low_ses_rank": 34.6,
+    "burden_rank": 64.0,
+    "population_rank": 60.0,
+    "priority_score": 52.9
+   },
+   {
+    "district": "Kağıthane",
+    "population_2025": 446420,
+    "ses_2023_score": 147,
+    "ses_group": "Medium (14-26)",
+    "el_burden_per_100k_month": 48145.5,
+    "el_median_duration_min": 226.0,
+    "low_ses_rank": 51.3,
+    "burden_rank": 20.0,
+    "population_rank": 72.0,
+    "priority_score": 47.8
+   },
+   {
+    "district": "Şişli",
+    "population_2025": 261959,
+    "ses_2023_score": 151,
+    "ses_group": "Medium (14-26)",
+    "el_burden_per_100k_month": 77905.3,
+    "el_median_duration_min": 169.5,
+    "low_ses_rank": 39.7,
+    "burden_rank": 72.0,
+    "population_rank": 28.0,
+    "priority_score": 46.6
+   },
+   {
+    "district": "Bayrampaşa",
+    "population_2025": 272978,
+    "ses_2023_score": 141,
+    "ses_group": "Medium (14-26)",
+    "el_burden_per_100k_month": 44639.1,
+    "el_median_duration_min": 175.0,
+    "low_ses_rank": 61.5,
+    "burden_rank": 16.0,
+    "population_rank": 32.0,
+    "priority_score": 36.5
+   },
+   {
+    "district": "Güngören",
+    "population_2025": 251242,
+    "ses_2023_score": 138,
+    "ses_group": "Medium (14-26)",
+    "el_burden_per_100k_month": 34051.4,
+    "el_median_duration_min": 263.0,
+    "low_ses_rank": 66.7,
+    "burden_rank": 4.0,
+    "population_rank": 24.0,
+    "priority_score": 31.6
+   },
+   {
+    "district": "Beşiktaş",
+    "population_2025": 165895,
+    "ses_2023_score": 175,
+    "ses_group": "High (Top 13)",
+    "el_burden_per_100k_month": 78170.4,
+    "el_median_duration_min": 183.5,
+    "low_ses_rank": 5.1,
+    "burden_rank": 76.0,
+    "population_rank": 8.0,
+    "priority_score": 29.7
+   },
+   {
+    "district": "Sarıyer",
+    "population_2025": 344883,
+    "ses_2023_score": 160,
+    "ses_group": "High (Top 13)",
+    "el_burden_per_100k_month": 48486.6,
+    "el_median_duration_min": 153.0,
+    "low_ses_rank": 20.5,
+    "burden_rank": 24.0,
+    "population_rank": 44.0,
+    "priority_score": 29.5
+   },
+   {
+    "district": "Bakırköy",
+    "population_2025": 218204,
+    "ses_2023_score": 164,
+    "ses_group": "High (Top 13)",
+    "el_burden_per_100k_month": 34977.7,
+    "el_median_duration_min": 195.0,
+    "low_ses_rank": 7.7,
+    "burden_rank": 8.0,
+    "population_rank": 16.0,
+    "priority_score": 10.6
+   }
+  ],
+  "ayedas": [
+   {
+    "district": "Ümraniye",
+    "population_2025": 728913,
+    "ses_2023_score": 158,
+    "ses_group": "High (Top 13)",
+    "el_burden_per_100k_month": 47014.7,
+    "el_median_duration_min": 62.0,
+    "low_ses_rank": 28.2,
+    "burden_rank": 92.9,
+    "population_rank": 92.9,
+    "priority_score": 71.3
+   },
+   {
+    "district": "Şile",
+    "population_2025": 50090,
+    "ses_2023_score": 128,
+    "ses_group": "Low (Bottom 13)",
+    "el_burden_per_100k_month": 96014.7,
+    "el_median_duration_min": 69.0,
+    "low_ses_rank": 96.2,
+    "burden_rank": 100.0,
+    "population_rank": 14.3,
+    "priority_score": 70.1
+   },
+   {
+    "district": "Sancaktepe",
+    "population_2025": 507500,
+    "ses_2023_score": 149,
+    "ses_group": "Medium (14-26)",
+    "el_burden_per_100k_month": 37931.7,
+    "el_median_duration_min": 65.0,
+    "low_ses_rank": 43.6,
+    "burden_rank": 78.6,
+    "population_rank": 71.4,
+    "priority_score": 64.5
+   },
+   {
+    "district": "Pendik",
+    "population_2025": 752033,
+    "ses_2023_score": 153,
+    "ses_group": "High (Top 13)",
+    "el_burden_per_100k_month": 33467.3,
+    "el_median_duration_min": 57.0,
+    "low_ses_rank": 30.8,
+    "burden_rank": 57.1,
+    "population_rank": 100.0,
+    "priority_score": 62.6
+   },
+   {
+    "district": "Sultanbeyli",
+    "population_2025": 378908,
+    "ses_2023_score": 135,
+    "ses_group": "Low (Bottom 13)",
+    "el_burden_per_100k_month": 30974.9,
+    "el_median_duration_min": 71.0,
+    "low_ses_rank": 76.9,
+    "burden_rank": 42.9,
+    "population_rank": 42.9,
+    "priority_score": 54.2
+   },
+   {
+    "district": "Tuzla",
+    "population_2025": 313865,
+    "ses_2023_score": 161,
+    "ses_group": "High (Top 13)",
+    "el_burden_per_100k_month": 43113.8,
+    "el_median_duration_min": 55.0,
+    "low_ses_rank": 17.9,
+    "burden_rank": 85.7,
+    "population_rank": 28.6,
+    "priority_score": 44.1
+   },
+   {
+    "district": "Çekmeköy",
+    "population_2025": 315959,
+    "ses_2023_score": 159,
+    "ses_group": "High (Top 13)",
+    "el_burden_per_100k_month": 35324.7,
+    "el_median_duration_min": 70.0,
+    "low_ses_rank": 24.4,
+    "burden_rank": 71.4,
+    "population_rank": 35.7,
+    "priority_score": 43.8
+   },
+   {
+    "district": "Adalar",
+    "population_2025": 17489,
+    "ses_2023_score": 142,
+    "ses_group": "Medium (14-26)",
+    "el_burden_per_100k_month": 33920.2,
+    "el_median_duration_min": 89.0,
+    "low_ses_rank": 59.0,
+    "burden_rank": 64.3,
+    "population_rank": 7.1,
+    "priority_score": 43.5
+   },
+   {
+    "district": "Beykoz",
+    "population_2025": 246833,
+    "ses_2023_score": 148,
+    "ses_group": "Medium (14-26)",
+    "el_burden_per_100k_month": 31364.9,
+    "el_median_duration_min": 69.0,
+    "low_ses_rank": 47.4,
+    "burden_rank": 50.0,
+    "population_rank": 21.4,
+    "priority_score": 39.6
+   },
+   {
+    "district": "Kartal",
+    "population_2025": 475630,
+    "ses_2023_score": 159,
+    "ses_group": "High (Top 13)",
+    "el_burden_per_100k_month": 24811.6,
+    "el_median_duration_min": 48.0,
+    "low_ses_rank": 24.4,
+    "burden_rank": 28.6,
+    "population_rank": 64.3,
+    "priority_score": 39.1
+   },
+   {
+    "district": "Üsküdar",
+    "population_2025": 514294,
+    "ses_2023_score": 163,
+    "ses_group": "High (Top 13)",
+    "el_burden_per_100k_month": 24403.0,
+    "el_median_duration_min": 66.0,
+    "low_ses_rank": 11.5,
+    "burden_rank": 21.4,
+    "population_rank": 78.6,
+    "priority_score": 37.2
+   },
+   {
+    "district": "Maltepe",
+    "population_2025": 525044,
+    "ses_2023_score": 163,
+    "ses_group": "High (Top 13)",
+    "el_burden_per_100k_month": 20366.3,
+    "el_median_duration_min": 48.0,
+    "low_ses_rank": 11.5,
+    "burden_rank": 7.1,
+    "population_rank": 85.7,
+    "priority_score": 34.8
+   },
+   {
+    "district": "Ataşehir",
+    "population_2025": 412125,
+    "ses_2023_score": 162,
+    "ses_group": "High (Top 13)",
+    "el_burden_per_100k_month": 30475.2,
+    "el_median_duration_min": 56.0,
+    "low_ses_rank": 15.4,
+    "burden_rank": 35.7,
+    "population_rank": 50.0,
+    "priority_score": 33.7
+   },
+   {
+    "district": "Kadıköy",
+    "population_2025": 458573,
+    "ses_2023_score": 176,
+    "ses_group": "High (Top 13)",
+    "el_burden_per_100k_month": 22436.3,
+    "el_median_duration_min": 46.5,
+    "low_ses_rank": 2.6,
+    "burden_rank": 14.3,
+    "population_rank": 57.1,
+    "priority_score": 24.7
+   }
+  ],
+  "iski": [
+   {
+    "district": "Sultangazi",
+    "side": "Europe",
+    "population_2025": 529306,
+    "ses_2023_score": 131,
+    "ses_group": "Low (Bottom 13)",
+    "su_hours_per_100k_month": 13.1,
+    "su_median_duration_min": 152.6,
+    "low_ses_rank": 91.0,
+    "burden_rank": 53.8,
+    "population_rank": 82.1,
+    "priority_score": 75.6
+   },
+   {
+    "district": "Arnavutköy",
+    "side": "Europe",
+    "population_2025": 358469,
+    "ses_2023_score": 131,
+    "ses_group": "Low (Bottom 13)",
+    "su_hours_per_100k_month": 26.9,
+    "su_median_duration_min": 216.6,
+    "low_ses_rank": 91.0,
+    "burden_rank": 82.1,
+    "population_rank": 46.2,
+    "priority_score": 73.1
+   },
+   {
+    "district": "Fatih",
+    "side": "Europe",
+    "population_2025": 351786,
+    "ses_2023_score": 128,
+    "ses_group": "Low (Bottom 13)",
+    "su_hours_per_100k_month": 17.8,
+    "su_median_duration_min": 120.1,
+    "low_ses_rank": 96.2,
+    "burden_rank": 71.8,
+    "population_rank": 43.6,
+    "priority_score": 70.5
+   },
+   {
+    "district": "Çatalca",
+    "side": "Europe",
+    "population_2025": 81143,
+    "ses_2023_score": 127,
+    "ses_group": "Low (Bottom 13)",
+    "su_hours_per_100k_month": 61.6,
+    "su_median_duration_min": 165.2,
+    "low_ses_rank": 100.0,
+    "burden_rank": 97.4,
+    "population_rank": 7.7,
+    "priority_score": 68.4
+   },
+   {
+    "district": "Şile",
+    "side": "Asia",
+    "population_2025": 50090,
+    "ses_2023_score": 128,
+    "ses_group": "Low (Bottom 13)",
+    "su_hours_per_100k_month": 74.4,
+    "su_median_duration_min": 179.1,
+    "low_ses_rank": 96.2,
+    "burden_rank": 100.0,
+    "population_rank": 5.1,
+    "priority_score": 67.1
+   },
+   {
+    "district": "Esenyurt",
+    "side": "Europe",
+    "population_2025": 1003905,
+    "ses_2023_score": 134,
+    "ses_group": "Low (Bottom 13)",
+    "su_hours_per_100k_month": 5.8,
+    "su_median_duration_min": 179.7,
+    "low_ses_rank": 82.1,
+    "burden_rank": 10.3,
+    "population_rank": 100.0,
+    "priority_score": 64.1
+   },
+   {
+    "district": "Silivri",
+    "side": "Europe",
+    "population_2025": 240029,
+    "ses_2023_score": 135,
+    "ses_group": "Low (Bottom 13)",
+    "su_hours_per_100k_month": 48.4,
+    "su_median_duration_min": 161.6,
+    "low_ses_rank": 76.9,
+    "burden_rank": 94.9,
+    "population_rank": 17.9,
+    "priority_score": 63.2
+   },
+   {
+    "district": "Esenler",
+    "side": "Europe",
+    "population_2025": 419878,
+    "ses_2023_score": 133,
+    "ses_group": "Low (Bottom 13)",
+    "su_hours_per_100k_month": 9.5,
+    "su_median_duration_min": 125.8,
+    "low_ses_rank": 85.9,
+    "burden_rank": 38.5,
+    "population_rank": 53.8,
+    "priority_score": 59.4
+   },
+   {
+    "district": "Bağcılar",
+    "side": "Europe",
+    "population_2025": 707635,
+    "ses_2023_score": 137,
+    "ses_group": "Low (Bottom 13)",
+    "su_hours_per_100k_month": 6.2,
+    "su_median_duration_min": 180.0,
+    "low_ses_rank": 69.2,
+    "burden_rank": 17.9,
+    "population_rank": 89.7,
+    "priority_score": 59.0
+   },
+   {
+    "district": "Büyükçekmece",
+    "side": "Europe",
+    "population_2025": 283239,
+    "ses_2023_score": 145,
+    "ses_group": "Medium (14-26)",
+    "su_hours_per_100k_month": 31.4,
+    "su_median_duration_min": 189.0,
+    "low_ses_rank": 56.4,
+    "burden_rank": 87.2,
+    "population_rank": 33.3,
+    "priority_score": 59.0
+   },
+   {
+    "district": "Küçükçekmece",
+    "side": "Europe",
+    "population_2025": 785270,
+    "ses_2023_score": 148,
+    "ses_group": "Medium (14-26)",
+    "su_hours_per_100k_month": 8.3,
+    "su_median_duration_min": 182.6,
+    "low_ses_rank": 47.4,
+    "burden_rank": 30.8,
+    "population_rank": 97.4,
+    "priority_score": 58.5
+   },
+   {
+    "district": "Kağıthane",
+    "side": "Europe",
+    "population_2025": 446420,
+    "ses_2023_score": 147,
+    "ses_group": "Medium (14-26)",
+    "su_hours_per_100k_month": 13.5,
+    "su_median_duration_min": 217.6,
+    "low_ses_rank": 51.3,
+    "burden_rank": 59.0,
+    "population_rank": 64.1,
+    "priority_score": 58.1
+   },
+   {
+    "district": "Başakşehir",
+    "side": "Europe",
+    "population_2025": 536797,
+    "ses_2023_score": 151,
+    "ses_group": "Medium (14-26)",
+    "su_hours_per_100k_month": 12.3,
+    "su_median_duration_min": 167.9,
+    "low_ses_rank": 39.7,
+    "burden_rank": 48.7,
+    "population_rank": 84.6,
+    "priority_score": 57.7
+   },
+   {
+    "district": "Beyoğlu",
+    "side": "Europe",
+    "population_2025": 215991,
+    "ses_2023_score": 135,
+    "ses_group": "Low (Bottom 13)",
+    "su_hours_per_100k_month": 21.0,
+    "su_median_duration_min": 149.3,
+    "low_ses_rank": 76.9,
+    "burden_rank": 79.5,
+    "population_rank": 12.8,
+    "priority_score": 56.4
+   },
+   {
+    "district": "Eyüpsultan",
+    "side": "Europe",
+    "population_2025": 425216,
+    "ses_2023_score": 152,
+    "ses_group": "Medium (14-26)",
+    "su_hours_per_100k_month": 18.5,
+    "su_median_duration_min": 134.3,
+    "low_ses_rank": 34.6,
+    "burden_rank": 74.4,
+    "population_rank": 59.0,
+    "priority_score": 56.0
+   },
+   {
+    "district": "Zeytinburnu",
+    "side": "Europe",
+    "population_2025": 275471,
+    "ses_2023_score": 133,
+    "ses_group": "Low (Bottom 13)",
+    "su_hours_per_100k_month": 11.3,
+    "su_median_duration_min": 161.6,
+    "low_ses_rank": 85.9,
+    "burden_rank": 43.6,
+    "population_rank": 30.8,
+    "priority_score": 53.4
+   },
+   {
+    "district": "Beykoz",
+    "side": "Asia",
+    "population_2025": 246833,
+    "ses_2023_score": 148,
+    "ses_group": "Medium (14-26)",
+    "su_hours_per_100k_month": 41.0,
+    "su_median_duration_min": 196.4,
+    "low_ses_rank": 47.4,
+    "burden_rank": 92.3,
+    "population_rank": 20.5,
+    "priority_score": 53.4
+   },
+   {
+    "district": "Gaziosmanpaşa",
+    "side": "Europe",
+    "population_2025": 478395,
+    "ses_2023_score": 136,
+    "ses_group": "Low (Bottom 13)",
+    "su_hours_per_100k_month": 6.1,
+    "su_median_duration_min": 200.5,
+    "low_ses_rank": 71.8,
+    "burden_rank": 15.4,
+    "population_rank": 71.8,
+    "priority_score": 53.0
+   },
+   {
+    "district": "Sultanbeyli",
+    "side": "Asia",
+    "population_2025": 378908,
+    "ses_2023_score": 135,
+    "ses_group": "Low (Bottom 13)",
+    "su_hours_per_100k_month": 8.0,
+    "su_median_duration_min": 187.7,
+    "low_ses_rank": 76.9,
+    "burden_rank": 28.2,
+    "population_rank": 48.7,
+    "priority_score": 51.3
+   },
+   {
+    "district": "Üsküdar",
+    "side": "Asia",
+    "population_2025": 514294,
+    "ses_2023_score": 163,
+    "ses_group": "High (Top 13)",
+    "su_hours_per_100k_month": 15.8,
+    "su_median_duration_min": 135.4,
+    "low_ses_rank": 11.5,
+    "burden_rank": 64.1,
+    "population_rank": 76.9,
+    "priority_score": 50.9
+   },
+   {
+    "district": "Adalar",
+    "side": "Asia",
+    "population_2025": 17489,
+    "ses_2023_score": 142,
+    "ses_group": "Medium (14-26)",
+    "su_hours_per_100k_month": 34.6,
+    "su_median_duration_min": 199.1,
+    "low_ses_rank": 59.0,
+    "burden_rank": 89.7,
+    "population_rank": 2.6,
+    "priority_score": 50.4
+   },
+   {
+    "district": "Pendik",
+    "side": "Asia",
+    "population_2025": 752033,
+    "ses_2023_score": 153,
+    "ses_group": "High (Top 13)",
+    "su_hours_per_100k_month": 7.7,
+    "su_median_duration_min": 173.8,
+    "low_ses_rank": 30.8,
+    "burden_rank": 25.6,
+    "population_rank": 94.9,
+    "priority_score": 50.4
+   },
+   {
+    "district": "Avcılar",
+    "side": "Europe",
+    "population_2025": 440663,
+    "ses_2023_score": 140,
+    "ses_group": "Medium (14-26)",
+    "su_hours_per_100k_month": 7.5,
+    "su_median_duration_min": 249.8,
+    "low_ses_rank": 64.1,
+    "burden_rank": 23.1,
+    "population_rank": 61.5,
+    "priority_score": 49.6
+   },
+   {
+    "district": "Bahçelievler",
+    "side": "Europe",
+    "population_2025": 539035,
+    "ses_2023_score": 146,
+    "ses_group": "Medium (14-26)",
+    "su_hours_per_100k_month": 4.8,
+    "su_median_duration_min": 201.7,
+    "low_ses_rank": 53.8,
+    "burden_rank": 5.1,
+    "population_rank": 87.2,
+    "priority_score": 48.7
+   },
+   {
+    "district": "Sarıyer",
+    "side": "Europe",
+    "population_2025": 344883,
+    "ses_2023_score": 160,
+    "ses_group": "High (Top 13)",
+    "su_hours_per_100k_month": 27.1,
+    "su_median_duration_min": 174.5,
+    "low_ses_rank": 20.5,
+    "burden_rank": 84.6,
+    "population_rank": 41.0,
+    "priority_score": 48.7
+   },
+   {
+    "district": "Ümraniye",
+    "side": "Asia",
+    "population_2025": 728913,
+    "ses_2023_score": 158,
+    "ses_group": "High (Top 13)",
+    "su_hours_per_100k_month": 7.0,
+    "su_median_duration_min": 196.7,
+    "low_ses_rank": 28.2,
+    "burden_rank": 20.5,
+    "population_rank": 92.3,
+    "priority_score": 47.0
+   },
+   {
+    "district": "Maltepe",
+    "side": "Asia",
+    "population_2025": 525044,
+    "ses_2023_score": 163,
+    "ses_group": "High (Top 13)",
+    "su_hours_per_100k_month": 11.9,
+    "su_median_duration_min": 164.2,
+    "low_ses_rank": 11.5,
+    "burden_rank": 46.2,
+    "population_rank": 79.5,
+    "priority_score": 45.7
+   },
+   {
+    "district": "Kadıköy",
+    "side": "Asia",
+    "population_2025": 458573,
+    "ses_2023_score": 176,
+    "ses_group": "High (Top 13)",
+    "su_hours_per_100k_month": 16.9,
+    "su_median_duration_min": 217.7,
+    "low_ses_rank": 2.6,
+    "burden_rank": 66.7,
+    "population_rank": 66.7,
+    "priority_score": 45.3
+   },
+   {
+    "district": "Bayrampaşa",
+    "side": "Europe",
+    "population_2025": 272978,
+    "ses_2023_score": 141,
+    "ses_group": "Medium (14-26)",
+    "su_hours_per_100k_month": 11.0,
+    "su_median_duration_min": 131.2,
+    "low_ses_rank": 61.5,
+    "burden_rank": 41.0,
+    "population_rank": 28.2,
+    "priority_score": 43.6
+   },
+   {
+    "district": "Kartal",
+    "side": "Asia",
+    "population_2025": 475630,
+    "ses_2023_score": 159,
+    "ses_group": "High (Top 13)",
+    "su_hours_per_100k_month": 8.6,
+    "su_median_duration_min": 160.2,
+    "low_ses_rank": 24.4,
+    "burden_rank": 33.3,
+    "population_rank": 69.2,
+    "priority_score": 42.3
+   },
+   {
+    "district": "Güngören",
+    "side": "Europe",
+    "population_2025": 251242,
+    "ses_2023_score": 138,
+    "ses_group": "Medium (14-26)",
+    "su_hours_per_100k_month": 9.3,
+    "su_median_duration_min": 170.7,
+    "low_ses_rank": 66.7,
+    "burden_rank": 35.9,
+    "population_rank": 23.1,
+    "priority_score": 41.9
+   },
+   {
+    "district": "Tuzla",
+    "side": "Asia",
+    "population_2025": 313865,
+    "ses_2023_score": 161,
+    "ses_group": "High (Top 13)",
+    "su_hours_per_100k_month": 17.7,
+    "su_median_duration_min": 175.7,
+    "low_ses_rank": 17.9,
+    "burden_rank": 69.2,
+    "population_rank": 35.9,
+    "priority_score": 41.0
+   },
+   {
+    "district": "Ataşehir",
+    "side": "Asia",
+    "population_2025": 412125,
+    "ses_2023_score": 162,
+    "ses_group": "High (Top 13)",
+    "su_hours_per_100k_month": 13.2,
+    "su_median_duration_min": 238.4,
+    "low_ses_rank": 15.4,
+    "burden_rank": 56.4,
+    "population_rank": 51.3,
+    "priority_score": 41.0
+   },
+   {
+    "district": "Sancaktepe",
+    "side": "Asia",
+    "population_2025": 507500,
+    "ses_2023_score": 149,
+    "ses_group": "Medium (14-26)",
+    "su_hours_per_100k_month": 4.0,
+    "su_median_duration_min": 209.2,
+    "low_ses_rank": 43.6,
+    "burden_rank": 2.6,
+    "population_rank": 74.4,
+    "priority_score": 40.2
+   },
+   {
+    "district": "Şişli",
+    "side": "Europe",
+    "population_2025": 261959,
+    "ses_2023_score": 151,
+    "ses_group": "Medium (14-26)",
+    "su_hours_per_100k_month": 12.7,
+    "su_median_duration_min": 147.0,
+    "low_ses_rank": 39.7,
+    "burden_rank": 51.3,
+    "population_rank": 25.6,
+    "priority_score": 38.9
+   },
+   {
+    "district": "Beylikdüzü",
+    "side": "Europe",
+    "population_2025": 422988,
+    "ses_2023_score": 152,
+    "ses_group": "High (Top 13)",
+    "su_hours_per_100k_month": 5.9,
+    "su_median_duration_min": 194.0,
+    "low_ses_rank": 34.6,
+    "burden_rank": 12.8,
+    "population_rank": 56.4,
+    "priority_score": 34.6
+   },
+   {
+    "district": "Beşiktaş",
+    "side": "Europe",
+    "population_2025": 165895,
+    "ses_2023_score": 175,
+    "ses_group": "High (Top 13)",
+    "su_hours_per_100k_month": 20.6,
+    "su_median_duration_min": 150.8,
+    "low_ses_rank": 5.1,
+    "burden_rank": 76.9,
+    "population_rank": 10.3,
+    "priority_score": 30.8
+   },
+   {
+    "district": "Bakırköy",
+    "side": "Europe",
+    "population_2025": 218204,
+    "ses_2023_score": 164,
+    "ses_group": "High (Top 13)",
+    "su_hours_per_100k_month": 13.8,
+    "su_median_duration_min": 179.0,
+    "low_ses_rank": 7.7,
+    "burden_rank": 61.5,
+    "population_rank": 15.4,
+    "priority_score": 28.2
+   },
+   {
+    "district": "Çekmeköy",
+    "side": "Asia",
+    "population_2025": 315959,
+    "ses_2023_score": 159,
+    "ses_group": "High (Top 13)",
+    "su_hours_per_100k_month": 4.8,
+    "su_median_duration_min": 183.5,
+    "low_ses_rank": 24.4,
+    "burden_rank": 7.7,
+    "population_rank": 38.5,
+    "priority_score": 23.5
+   }
+  ]
+ }
+}

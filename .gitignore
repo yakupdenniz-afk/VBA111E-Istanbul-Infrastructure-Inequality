@@ -1,0 +1,33 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyc
+
+# Source Excel workbooks (converted JSONs in public/data/ are tracked)
+*.xlsx
+
+# Temporary runtime & QA caches
+cache/_qa_shots/
+cache/_headless_profile/
+cache/live_state.json
+cache/custom_sources.json
+cache/*.log
+
+# Legacy Apps Script reference folder
+Istanbul_WebApp_v10_TUIK_Harita*/
+
+# Explicitly ensure all frontend assets, 39-district GeoJSON, JSON datasets, and 39-district mahalle GeoJSONs are tracked
+!public/
+!public/**
+!public/istanbul_39_ilce.geojson
+!public/data/
+!public/data/*.json
+!cache/
+!cache/mahalle/
+!cache/mahalle/*.geojson
+
+# Analysis folder: keep its raw and processed Excel files (they are part of the analysis)
+!analysis/
+!analysis/**
+!analysis/**/*.xlsx
+analysis/**/.ipynb_checkpoints/

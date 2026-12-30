@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>İstanbul Altyapı Kesintileri &amp; SES-2023 Analiz Portalı (VBA111E)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%231E6B5C'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='14' fill='%23FFFFFF'%3EIST%3C/text%3E%3C/svg%3E" />
+  <script>
+    try {
+      var savedTheme = localStorage.getItem('IST_PORTAL_THEME');
+      if (savedTheme === 'dark' || savedTheme === 'light') {
+        document.documentElement.setAttribute('data-theme', savedTheme);
+      }
+    } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/extra_analyses.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="https://cdn.plot.ly/plotly-2.30.0.min.js" async></script>
+</head>
+<body>
+
+<div id="toastBox"></div>
+<div id="infoPopover" class="info-popover" role="tooltip" aria-hidden="true"></div>
+
+<header>
+  <div class="brand">
+    <div class="brand-mark">İST</div>
+    <div>
+      <h1 id="hdrTitle">İstanbul Altyapı Kesintileri &amp; SES-2023 Portalı</h1>
+      <p id="hdrSub">39 İlçe • TÜİK SES-2023 • 62.822 Elektrik • 11.913 Su Kesintisi</p>
+    </div>
+  </div>
+  <div class="header-right">
+    <nav class="nav-tabs" aria-label="Ana sekmeler">
+      <button class="tab-btn active" id="tabBtn1" data-tab="mapView">1. Harita &amp; İlçe</button>
+      <button class="tab-btn" id="tabBtn2" data-tab="figsView">2. Korelasyon &amp; Grafikler</button>
+      <button class="tab-btn" id="tabBtn3" data-tab="statsView">3. Kıyasla &amp; Testler</button>
+      <button class="tab-btn" id="tabBtn4" data-tab="liveView">4. Canlı Kesintiler</button>
+      <button class="tab-btn" id="tabBtn5" data-tab="extraView">5. Ek Analizler</button>
+    </nav>
+    <button class="icon-ctrl-btn" id="langToggle" title="Dil değiştir / Switch language">TR</button>
+    <button class="icon-ctrl-btn theme-btn" id="themeToggle" title="Açık / Koyu Tema" aria-label="Tema değiştir">🌙</button>
+  </div>
+</header>
+
+<!-- ==================== TAB 1: HARİTA & İLÇE ANALİZİ ==================== -->
+<section id="mapView" class="view active">
+  <div class="toolbar">
+    <div class="toolbar-row">
+      <div class="pill-group">
+        <button class="layer-btn active" data-layer="ses_2023_score" id="lyrSes">TÜİK SES-2023</button>
+        <button class="layer-btn" data-layer="sege_2022_score" id="lyrSege">SEGE-2022</button>
+      </div>
+      <div class="pill-group">
+        <button class="layer-btn elec-layer" data-layer="el_monthly_per_100k" id="lyrEl100k">⚡ Elektrik (100k/Ay)</button>
+        <button class="layer-btn elec-layer" data-layer="el_median_duration_min" id="lyrElMed">⚡ Elektrik Medyan</button>
+      </div>
+      <div class="pill-group">
+        <button class="layer-btn water-layer" data-layer="su_monthly_per_100k" id="lyrSu100k">💧 Su (100k/Ay)</button>
+        <button class="layer-btn water-layer" data-layer="su_median_duration_min" id="lyrSuMed">💧 Su Medyan</button>
+      </div>
+      <button type="button" class="info-btn" data-info="map_layers" aria-label="Harita katmanları bilgisi">i</button>
+    </div>
+
+    <div class="toolbar-row">
+      <span id="ctxSesTools" class="toolbar-row">
+        <button class="filter-btn active" id="btnScaleTuik">TÜİK 3 Bant</button>
+        <button class="filter-btn" id="btnScaleDetail">7 Kademe</button>
+      </span>
+
+      <span id="ctxElTools" class="toolbar-row">
+        <button class="filter-btn active" id="btnAllRecs">Tümü (62.822)</button>
+        <button class="filter-btn" id="btnGt0Recs">0-dk Hariç (61.938)</button>
+      </span>
+
+      <span id="ctxWaterTools" class="toolbar-row hidden">
+        <button class="mah-btn active" id="btnMahalleDrill">Mahalle Sınırları</button>
+        <button class="pin-btn" id="btnExactPins">İlçe Pinleri</button>
+        <button class="pin-btn" id="btnAllCityPins">İstanbul Pinleri (730)</button>
+      </span>
+
+      <select id="districtQuickSelect" class="ctrl-select" aria-label="İlçe seçimi"></select>
+    </div>
+  </div>
+
+  <div class="map-grid">
+    <div class="map-card">
+      <div class="map-overlay-bar" id="mapDrillBar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <button class="back-btn" id="btnExitMahalle">← 39 İlçe Haritası</button>
+          <span id="mahDrillInfo" style="font-weight:700;"></span>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <button class="mini-btn water-active active" id="btnMahMetricCnt">Kesinti Sayısı</button>
+          <button class="mini-btn water-active" id="btnMahMetricHr">Toplam Saat</button>
+          <span id="pinStatusTxt" style="font-size:11.5px;font-weight:700;color:var(--water-text);"></span>
+        </div>
+      </div>
+      <div id="map"></div>
+    </div>
+
+    <div class="panel-card">
+      <div class="panel-header">
+        <div>
+          <h2 id="pName">Kadıköy</h2>
+          <div id="pBadges" style="margin-top:5px;display:flex;gap:6px;flex-wrap:wrap;"></div>
+        </div>
+        <div class="panel-meta">
+          <div id="pPop"></div>
+          <div id="pUtil"></div>
+        </div>
+      </div>
+
+      <div class="panel-body">
+        <div class="kpi-grid" id="pKpis"></div>
+
+        <div class="sub-chart-box" id="boxElWeekly">
+          <div class="sub-chart-head">
+            <div class="title-with-info">
+              <h3 id="hElWeekly">⚡ Haftalık Elektrik Kesintileri (26 Hafta)</h3>
+              <button type="button" class="info-btn" data-info="el_weekly" aria-label="Haftalık elektrik grafiği bilgisi">i</button>
+            </div>
+            <div class="mini-toggle">
+              <button class="mini-btn active" id="btnElCnt">Sayı</button>
+              <button class="mini-btn" id="btnElDur">Top. Saat</button>
+              <button class="mini-btn" id="btnElMed">Medyan dk</button>
+            </div>
+          </div>
+          <div class="canvas-wrap"><canvas id="elWeeklyChart"></canvas></div>
+        </div>
+
+        <div class="sub-chart-box" id="boxElDetail">
+          <div class="sub-chart-head">
+            <div class="title-with-info">
+              <h3 id="hElDetail">⚡ Kesinti Nedenleri &amp; Saatlik Profil</h3>
+              <button type="button" class="info-btn" data-info="el_detail" aria-label="Elektrik neden ve saatlik grafik bilgisi">i</button>
+            </div>
+            <div class="mini-toggle">
+              <button class="mini-btn active" id="btnElDetNed">Nedenler (Top 8)</button>
+              <button class="mini-btn" id="btnElDetHr">Saatlik (00–23)</button>
+            </div>
+          </div>
+          <div class="canvas-wrap" style="height:215px;"><canvas id="elDetailChart"></canvas></div>
+        </div>
+
+        <div class="sub-chart-box hidden" id="boxSuMonthly">
+          <div class="sub-chart-head">
+            <div class="title-with-info">
+              <h3 id="hSuMonthly">💧 Aylık Su Kesintileri (22 Ay)</h3>
+              <button type="button" class="info-btn" data-info="su_monthly" aria-label="Aylık su grafiği bilgisi">i</button>
+            </div>
+            <div class="mini-toggle">
+              <button class="mini-btn water-active active" id="btnSuCnt">Sayı</button>
+              <button class="mini-btn water-active" id="btnSuDur">Top. Saat</button>
+              <button class="mini-btn water-active" id="btnSuMed">Medyan dk</button>
+            </div>
+          </div>
+          <div class="canvas-wrap"><canvas id="suMonthlyChart"></canvas></div>
+        </div>
+
+        <div class="sub-chart-box hidden" id="boxSuDetail">
+          <div class="sub-chart-head">
+            <div class="title-with-info">
+              <h3 id="hSuDetail">💧 Mahalle Dağılımı &amp; Saatlik Profil</h3>
+              <button type="button" class="info-btn" data-info="su_detail" aria-label="Su mahalle ve saatlik grafik bilgisi">i</button>
+            </div>
+            <div class="mini-toggle">
+              <button class="mini-btn water-active active" id="btnSuDetMah">Top 10 Mahalle</button>
+              <button class="mini-btn water-active" id="btnSuDetHr">Su Saatlik (00–23)</button>
+            </div>
+          </div>
+          <div class="canvas-wrap" style="height:225px;">
+            <canvas id="suDetailChart"></canvas>
+            <div id="suDetailEmpty" class="canvas-empty hidden"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TAB 2: KORELASYON & GRAFİKLER ==================== -->
+<section id="figsView" class="view">
+  <div class="fig-grid">
+    <div class="chart-card">
+      <div class="card-head-row">
+        <div class="title-with-info">
+          <h3 id="fig1Title">Grafik 1: SES-2023 vs. Elektrik Medyan Kesinti Süresi (Avrupa/BEDAŞ n=25 vs. Asya/AYEDAŞ n=14)</h3>
+          <button type="button" class="info-btn" data-info="fig1" aria-label="Grafik 1 bilgisi">i</button>
+        </div>
+      </div>
+      <div id="fig1Plot" class="plotly-box"></div>
+    </div>
+
+    <div class="chart-card">
+      <div class="card-head-row">
+        <div class="title-with-info">
+          <h3 id="fig2Title">Grafik 2: SES-2023 Gruplarına Göre Kesinti Süreleri (Düşük / Orta / Yüksek • 13'er İlçe)</h3>
+          <button type="button" class="info-btn" data-info="fig2" aria-label="Grafik 2 bilgisi">i</button>
+        </div>
+      </div>
+      <div id="fig2Plot" class="plotly-box"></div>
+    </div>
+
+    <div class="chart-card">
+      <div class="card-head-row">
+        <div class="title-with-info">
+          <h3 id="fig3Title">Grafik 3: 100.000 Kişi Başına Aylık Kesinti Sıklığı — Top 15 İlçe (Elektrik &amp; Su)</h3>
+          <button type="button" class="info-btn" data-info="fig3" aria-label="Grafik 3 bilgisi">i</button>
+        </div>
+      </div>
+      <div id="fig3Plot" class="plotly-box-tall"></div>
+    </div>
+
+    <div class="chart-card">
+      <div class="card-head-row">
+        <div class="title-with-info">
+          <h3 id="fig4Title">Grafik 4: 9×9 Spearman Korelasyon Isı Haritası (* p&lt;0.05, ** p&lt;0.01, *** p&lt;0.001)</h3>
+          <button type="button" class="info-btn" data-info="fig4" aria-label="Grafik 4 bilgisi">i</button>
+        </div>
+      </div>
+      <div id="fig4Plot" class="plotly-box-tall"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TAB 3: KIYASLA, MAHALLE & TESTLER ==================== -->
+<section id="statsView" class="view">
+  <div class="chart-card compare-card">
+    <div class="card-head-row">
+      <div class="title-with-info">
+        <h3 id="cmpTitle">İki İlçe Yan Yana Karşılaştırma</h3>
+        <button type="button" class="info-btn" data-info="cmp_districts" aria-label="İlçe karşılaştırma bilgisi">i</button>
+      </div>
+    </div>
+    <div class="compare-controls">
+      <select id="cmpDistA" class="ctrl-select" aria-label="Birinci ilçe"></select>
+      <span class="vs-pill">VS</span>
+      <select id="cmpDistB" class="ctrl-select" aria-label="İkinci ilçe"></select>
+    </div>
+    <div class="compare-grid" id="cmpGrid"></div>
+  </div>
+
+  <div class="split-2">
+    <div class="chart-card">
+      <div class="card-head-row">
+        <div class="title-with-info">
+          <h3 id="mahSearchTitle">İSKİ Su Kesintileri Mahalle Arama (967 Mahalle)</h3>
+          <button type="button" class="info-btn" data-info="mah_table" aria-label="Mahalle tablosu bilgisi">i</button>
+        </div>
+      </div>
+      <input type="text" id="mahalleSearch" class="search-bar" placeholder="İlçe veya mahalle ara (örn: Bağcılar, Caferağa, Hamidiye)..." />
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th id="thMahDist">İlçe</th>
+              <th id="thMahName">Mahalle</th>
+              <th id="thMahCnt">Kesinti</th>
+              <th id="thMahHr">Top. Saat</th>
+              <th id="thMahMed">Medyan dk</th>
+            </tr>
+          </thead>
+          <tbody id="mahalleTbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <div class="card-head-row">
+        <div class="title-with-info">
+          <h3 id="statsTblTitle">Statistical Tests &amp; Robustness (23 Tests)</h3>
+          <button type="button" class="info-btn" data-info="stats_table" aria-label="İstatistiksel testler bilgisi">i</button>
+        </div>
+        <select id="statSectionFilter" class="ctrl-select" aria-label="Bölüm filtresi"></select>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th id="thStSec">Bölüm</th>
+              <th id="thStInd">Gösterge</th>
+              <th id="thStM1">Metrik 1</th>
+              <th id="thStM2">Metrik 2</th>
+              <th id="thStSig">p&lt;0.05?</th>
+            </tr>
+          </thead>
+          <tbody id="statsTbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TAB 4: CANLI & GELECEK KESİNTİLER ==================== -->
+<section id="liveView" class="view">
+  <div class="live-banner">
+    <div>
+      <h2><span class="live-dot" id="liveDot"></span> <span id="liveBannerTitle">Canlı &amp; Planlı Kesinti Akışı (15 Dk Otomatik)</span></h2>
+      <div class="live-meta" id="liveMetaTxt">Yükleniyor...</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+      <span id="liveCooldownMsg" style="font-size:11.5px;color:var(--muted);"></span>
+      <button class="refresh-live-btn" id="btnRefreshLive">↻ Şimdi Yenile</button>
+    </div>
+  </div>
+
+  <div class="custom-feed-box">
+    <div id="customFeedTitle" class="custom-feed-title">🔗 Özel Kaynak Ekle (RSS, XML, JSON veya Haber Sayfası URL)</div>
+    <div class="custom-feed-row">
+      <input type="url" id="customUrlInput" class="search-bar" style="flex:2;min-width:250px;margin:0;padding:7px 11px;font-size:12.2px;" placeholder="https://... (RSS, XML, JSON veya duyuru sayfası)" />
+      <input type="text" id="customLabelInput" class="search-bar" style="flex:1;min-width:140px;margin:0;padding:7px 11px;font-size:12.2px;" placeholder="Kaynak adı (opsiyonel)" />
+      <select id="customCatSelect" class="ctrl-select">
+        <option value="Otomatik">Kategori: Otomatik</option>
+        <option value="Elektrik">Elektrik</option>
+        <option value="Su">Su</option>
+      </select>
+      <button class="refresh-live-btn" id="btnAddCustomUrl" style="padding:7px 14px;">+ Ekle &amp; Çek</button>
+    </div>
+    <div id="customSourcesChips" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;"></div>
+  </div>
+
+  <div class="official-links">
+    <a class="official-link" href="https://iski.istanbul/ariza-kesinti/" target="_blank" rel="noopener">💧 İSKİ Arıza-Kesinti ↗</a>
+    <a class="official-link" href="https://www.bedas.com.tr/elektrik-kesintisi-sorgulama/" target="_blank" rel="noopener">⚡ BEDAŞ (Avrupa) ↗</a>
+    <a class="official-link" href="https://online.ayedas.com.tr/elektrik-kesintisi-sorgulama" target="_blank" rel="noopener">⚡ AYEDAŞ (Asya) ↗</a>
+    <a class="official-link" href="https://data.ibb.gov.tr/dataset?q=kesinti" target="_blank" rel="noopener">📊 İBB Açık Veri ↗</a>
+  </div>
+
+  <div class="source-strip" id="liveSourceStrip"></div>
+
+  <div class="toolbar">
+    <div class="toolbar-row">
+      <button class="filter-btn active" id="liveCatAll">Tümü</button>
+      <button class="filter-btn" id="liveCatEl">⚡ Elektrik</button>
+      <button class="filter-btn" id="liveCatSu">💧 Su</button>
+      <span style="color:var(--border);">|</span>
+      <button class="filter-btn active" id="liveTypeAll">Tüm Tipler</button>
+      <button class="filter-btn" id="liveTypePlan">Gelecek / Planlı</button>
+      <button class="filter-btn" id="liveTypeAnlik">Anlık / Arıza</button>
+    </div>
+    <div class="toolbar-row">
+      <select id="liveDistrictFilter" class="ctrl-select" aria-label="Canlı ilçe filtresi"></select>
+      <input type="text" id="liveSearchInput" class="search-bar" style="width:220px;margin:0;padding:6px 11px;font-size:12px;" placeholder="Başlık, ilçe, kaynak ara..." />
+    </div>
+  </div>
+
+  <div class="live-grid">
+    <div class="chart-card">
+      <div class="card-head-row"><h3 id="liveNewsTitle">Canlı &amp; Planlı Kesinti Haberleri</h3></div>
+      <div class="news-list" id="liveNewsList"></div>
+    </div>
+
+    <div class="chart-card">
+      <div class="card-head-row"><h3 id="liveActiveTitle">Aktif Kurum Kayıtları (İSKİ)</h3></div>
+      <div id="liveActiveBox"></div>
+    </div>
+  </div>
+
+  <div class="split-2">
+    <div class="chart-card">
+      <div class="card-head-row"><h3 id="liveCkanTitle">İBB Açık Veri — Kesinti Veri Setleri (CKAN)</h3></div>
+      <div class="table-scroll" style="max-height:280px;">
+        <table>
+          <thead><tr><th>Veri Seti</th><th>Kurum</th><th>Son Güncelleme</th><th>Dosya</th></tr></thead>
+          <tbody id="liveCkanTbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <div class="card-head-row"><h3 id="liveLogTitle">15 Dakikalık Kaynak Durum Günlüğü</h3></div>
+      <div class="table-scroll" style="max-height:280px;">
+        <table>
+          <thead><tr><th>Zaman</th><th>Kaynak</th><th>HTTP</th><th>Durum</th><th>Kayıt</th><th>Not</th></tr></thead>
+          <tbody id="liveLogTbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TAB 5: EXTRA ANALYSES (separate tab; own files: extra_analyses.js / extra_analyses.css / data/extra_analyses.json) ==================== -->
+<section id="extraView" class="view">
+  <div class="chart-card xa-intro">
+    <h2 id="xaIntroTitle">Ek Analizler: Kesinti Yükü, Zamanlama, Rekorlar, Nedenler, Artıklar ve Öncelikler</h2>
+    <p id="xaIntroText">Bu sekme, analiz notebook'unun 10. bölümündeki yedi ek analizi gösterir. Yükler diğer sekmelerle aynı birimde, yani 100.000 kişi başına aylık olarak verilir. 48 saatten uzun tek kesintiler yük hesaplarına katılmaz, rekor tablosunda ayrıca gösterilir.</p>
+    <div class="xa-jump" id="xaJump">
+      <a href="#xaBurdenCard">1. Kişi-Saat Kaybı</a>
+      <a href="#xaTimingCard">2. Ne Zaman Kesiliyor?</a>
+      <a href="#xaRecordsCard">3. Rekor Kesintiler</a>
+      <a href="#xaCausesCard">4. Su Nedenleri</a>
+      <a href="#xaResidCard">5. Artık Analizi</a>
+      <a href="#xaMapsCard">6. SES vs Süre Haritası</a>
+      <a href="#xaPriorityCard">7. Öncelik Listesi</a>
+    </div>
+  </div>
+
+  <div class="chart-card" id="xaBurdenCard">
+    <div class="card-head-row">
+      <div class="title-with-info">
+        <h3 id="xaH1">1. Kişi-Saat Kaybı: İlçe Bazında Toplam Mağduriyet Yükü (SAIDI/SAIFI benzeri)</h3>
+        <button type="button" class="info-btn" data-info="xa_burden" aria-label="Kesinti yükü bilgisi">i</button>
+      </div>
+      <div class="pill-group">
+        <button class="xa-seg-btn xa-el active" id="xaBurdenEl">⚡ Elektrik</button>
+        <button class="xa-seg-btn xa-su" id="xaBurdenSu">💧 Su</button>
+      </div>
+    </div>
+    <div class="xa-grid-2">
+      <div><div id="xaBurdenMap" class="xa-map"></div></div>
+      <div id="xaBurdenSide"><div class="xa-loading">Yükleniyor...</div></div>
+    </div>
+  </div>
+
+  <div class="chart-card" id="xaTimingCard">
+    <div class="card-head-row">
+      <div class="title-with-info">
+        <h3 id="xaH2">2. Ne Zaman Kesiliyor? Saatlik ve Aylık Pratik Tablo</h3>
+        <button type="button" class="info-btn" data-info="xa_timing" aria-label="Zamanlama bilgisi">i</button>
+      </div>
+      <div class="pill-group">
+        <button class="xa-seg-btn xa-el active" id="xaTimingEl">⚡ Elektrik</button>
+        <button class="xa-seg-btn xa-su" id="xaTimingSu">💧 Su</button>
+      </div>
+    </div>
+    <div class="xa-grid-2">
+      <div><div class="xa-canvas"><canvas id="xaHourChart"></canvas></div></div>
+      <div id="xaTimingSide"></div>
+    </div>
+    <div id="xaTimingMonthly"></div>
+  </div>
+
+  <div class="chart-card" id="xaRecordsCard">
+    <div class="card-head-row">
+      <div class="title-with-info">
+        <h3 id="xaH3">3. Rekor Kesintiler: En Uzun Tek Seferlik Kesintiler</h3>
+        <button type="button" class="info-btn" data-info="xa_records" aria-label="Rekor kesintiler bilgisi">i</button>
+      </div>
+    </div>
+    <div id="xaRecordsBody"></div>
+  </div>
+
+  <div class="xa-grid-2-even">
+    <div class="chart-card" id="xaCausesCard">
+      <div class="card-head-row">
+        <div class="title-with-info">
+          <h3 id="xaH4">4. Su Kesintisi Nedenleri &amp; SES Grupları</h3>
+          <button type="button" class="info-btn" data-info="xa_causes" aria-label="Su nedenleri bilgisi">i</button>
+        </div>
+      </div>
+      <div class="xa-canvas-mid"><canvas id="xaCausesChart"></canvas></div>
+      <div id="xaCausesBody"></div>
+    </div>
+
+    <div class="chart-card" id="xaResidCard">
+      <div class="card-head-row">
+        <div class="title-with-info">
+          <h3 id="xaH5">5. Artık Analizi: SES'e Göre Beklenenden Kötü İlçeler</h3>
+          <button type="button" class="info-btn" data-info="xa_resid" aria-label="Artık analizi bilgisi">i</button>
+        </div>
+        <div class="mini-toggle">
+          <button class="mini-btn active" id="xaResidSimple">Sadece SES</button>
+          <button class="mini-btn" id="xaResidSide">SES + Yaka</button>
+        </div>
+      </div>
+      <div id="xaResidHead"></div>
+      <div class="xa-canvas-tall"><canvas id="xaResidChart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="chart-card" id="xaMapsCard">
+    <div class="card-head-row">
+      <div class="title-with-info">
+        <h3 id="xaH6">6. İstanbul Haritası: SES-2023 ve Elektrik Medyan Kesinti Süresi Yan Yana</h3>
+        <button type="button" class="info-btn" data-info="xa_maps" aria-label="Yan yana harita bilgisi">i</button>
+      </div>
+    </div>
+    <div class="xa-grid-2-even">
+      <div><div class="xa-map-title" id="xaMapSesTitle">TÜİK SES-2023 Skoru</div><div id="xaMapSes" class="xa-map"></div></div>
+      <div><div class="xa-map-title" id="xaMapDurTitle">Elektrik Medyan Kesinti Süresi (dk)</div><div id="xaMapDur" class="xa-map"></div></div>
+    </div>
+    <div class="xa-note" id="xaMapsNote">İki harita birlikte hareket eder: birini yakınlaştırınca diğeri de yakınlaşır.</div>
+  </div>
+
+  <div class="chart-card" id="xaPriorityCard">
+    <div class="card-head-row">
+      <div class="title-with-info">
+        <h3 id="xaH7">7. Yarın Sabah İlk Nereye Yatırım Yapılmalı? Öncelikli Müdahale Listesi</h3>
+        <button type="button" class="info-btn" data-info="xa_priority" aria-label="Öncelik listesi bilgisi">i</button>
+      </div>
+    </div>
+    <div id="xaPriorityBody"></div>
+  </div>
+
+  <div class="chart-card xa-notes" id="xaNotesCard">
+    <div class="card-head-row"><h3 id="xaH8">Yorumlarken Dikkat</h3></div>
+    <div id="xaNotesBody"></div>
+  </div>
+</section>
+
+<script src="/app.js"></script>
+<script src="/extra_analyses.js"></script>
+</body>
+</html>
